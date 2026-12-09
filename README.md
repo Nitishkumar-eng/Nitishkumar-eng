@@ -1,16 +1,31 @@
-## Hi there 👋
+# Digital design and verification
 
-<!--
-**Nitishkumar-eng/Nitishkumar-eng** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
 
-Here are some ideas to get you started:
+I build RTL for moving data between memories and clock domains. My testbenches focus on what happens when a receiver stalls, a buffer fills up or a bus transaction fails.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## Selected hardware projects
+
+### [Pravaha · AXI4 multi-channel DMA](https://github.com/Nitishkumar-eng/AXI4-Based-Multi-Channel-DMA-Controller)
+
+A round-robin DMA engine with independent AXI read and write paths. Two alternating banks let one burst fill while another drains. In a three-channel simulation across four stall patterns, the same transfers took **30.4% fewer cycles** than the single-bank version.
+
+[Architecture and waveforms](https://github.com/Nitishkumar-eng/AXI4-Based-Multi-Channel-DMA-Controller#architecture) · [Benchmark and synthesis](https://github.com/Nitishkumar-eng/AXI4-Based-Multi-Channel-DMA-Controller/blob/main/docs/results.md) · [UVM test](https://github.com/Nitishkumar-eng/AXI4-Based-Multi-Channel-DMA-Controller/blob/main/uvm/uvm_top.sv)
+
+### [Asynchronous FIFO](https://github.com/Nitishkumar-eng/Asynchronous-FIFO)
+
+A dual-clock queue with Gray-coded pointers and two-stage synchronizers. The scoreboard checks word order across three clock ratios, including coincident edges and repeated pointer wraps.
+
+### [Synchronous FIFO](https://github.com/Nitishkumar-eng/Synchronous-FIFO)
+
+A parameterized Verilog FIFO tested at depths 2, 5 and 8. The [physical design flow](https://github.com/Nitishkumar-eng/Synchronous-FIFO/tree/main/physical) takes the default configuration through synthesis, placement, clock-tree synthesis and routing with OpenROAD.
+
+
+**Tools I use** · Verilog, SystemVerilog, Python, Icarus Verilog, Verilator and Yosys
+
+## Hardware beyond simulation
+
+| Project | Engineering focus |
+|---|---|
+| [Artix-7 calculator](https://github.com/Nitishkumar-eng/Nitishkumar-eng/blob/main/projects/artix.md) | Verilog datapath and pin-level FPGA bring-up |
+| [Krishibodh](https://github.com/Nitishkumar-eng/Nitishkumar-eng/blob/main/projects/krishibodh.md) | Closed-loop farm automation and plant imaging |
+| [Zero Trust IoT](https://github.com/Nitishkumar-eng/Nitishkumar-eng/blob/main/projects/iot.md) | ESP32 devices, MQTT control and event logging |
