@@ -1,9 +1,15 @@
 # Digital design and verification
 
 
-I build RTL for moving data between memories and clock domains. My testbenches focus on what happens when a receiver stalls, a buffer fills up or a bus transaction fails.
+I build RTL for neural network inference, memory transfers and clock-domain crossings. My testbenches focus on what happens when a receiver stalls, a buffer fills up or a bus transaction fails.
 
 ## Selected hardware projects
+
+### [Energy-Efficient INT8 Neural Network Accelerator](https://github.com/Nitishkumar-eng/Energy-Efficient-INT8-Neural-Network-Accelerator)
+
+I built a four-lane SystemVerilog accelerator for quantized dense layers and checked 1,056 output tiles against a Python reference model. At 75% activation sparsity, holding idle multiplier inputs reduced operand-register bit transitions by **65.22%** across three simulation seeds.
+
+[Architecture](https://github.com/Nitishkumar-eng/Energy-Efficient-INT8-Neural-Network-Accelerator/blob/main/docs/architecture.md) · [Switching activity and synthesis](https://github.com/Nitishkumar-eng/Energy-Efficient-INT8-Neural-Network-Accelerator/blob/main/docs/results.md) · [Passing regression](https://github.com/Nitishkumar-eng/Energy-Efficient-INT8-Neural-Network-Accelerator/actions/runs/48378893299)
 
 ### [Pravaha · AXI4 multi-channel DMA](https://github.com/Nitishkumar-eng/AXI4-Based-Multi-Channel-DMA-Controller)
 
