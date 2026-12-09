@@ -11,6 +11,12 @@ A round-robin DMA engine with independent AXI read and write paths. Two alternat
 
 [Architecture and waveforms](https://github.com/Nitishkumar-eng/AXI4-Based-Multi-Channel-DMA-Controller#architecture) · [Benchmark and synthesis](https://github.com/Nitishkumar-eng/AXI4-Based-Multi-Channel-DMA-Controller/blob/main/docs/results.md) · [UVM test](https://github.com/Nitishkumar-eng/AXI4-Based-Multi-Channel-DMA-Controller/blob/main/uvm/uvm_top.sv)
 
+### [AXI4 UVM Verification IP](https://github.com/Nitishkumar-eng/AXI4-UVM-Verification-IP)
+
+I use SystemVerilog constraints to generate byte, halfword and word transfers, including unaligned INCR starts and bursts up to 256 beats. The monitor matches responses by ID while a byte-level scoreboard checks the data. Three regression seeds each hit all 18 planned direction, burst and length bins.
+
+[Verification plan](https://github.com/Nitishkumar-eng/AXI4-UVM-Verification-IP/blob/main/docs/verification-plan.md) · [Out-of-order waveforms](https://github.com/Nitishkumar-eng/AXI4-UVM-Verification-IP#outstanding-transactions) · [Regression results](https://github.com/Nitishkumar-eng/AXI4-UVM-Verification-IP/actions/runs/48289663522)
+
 ### [Asynchronous FIFO](https://github.com/Nitishkumar-eng/Asynchronous-FIFO)
 
 A dual-clock queue with Gray-coded pointers and two-stage synchronizers. The scoreboard checks word order across three clock ratios, including coincident edges and repeated pointer wraps.
@@ -20,7 +26,7 @@ A dual-clock queue with Gray-coded pointers and two-stage synchronizers. The sco
 A parameterized Verilog FIFO tested at depths 2, 5 and 8. The [physical design flow](https://github.com/Nitishkumar-eng/Synchronous-FIFO/tree/main/physical) takes the default configuration through synthesis, placement, clock-tree synthesis and routing with OpenROAD.
 
 
-**Tools I use** · Verilog, SystemVerilog, Python, Icarus Verilog, Verilator and Yosys
+**Tools I use** · Verilog, SystemVerilog, UVM, Python, Icarus Verilog, Verilator and Yosys
 
 ## Hardware beyond simulation
 
