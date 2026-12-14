@@ -8,11 +8,13 @@ I design digital hardware in SystemVerilog, verify it against independent refere
 
 **Open to 2027 graduate and internship opportunities** in RTL design, design verification, SoC design and semiconductor engineering.
 
-[LinkedIn](https://linkedin.com/in/nitish-patil0314) · [Verification & reproducibility](verification.md) · [Hardware projects](#hardware-and-embedded-projects)
+[LinkedIn](https://linkedin.com/in/nitish-patil0314) · [Verification & reproducibility](https://github.com/Nitishkumar-eng/Nitishkumar-eng/blob/main/verification.md) · [Hardware projects](#hardware-and-embedded-projects)
 
 ---
 
 ## Flagship project — RISC-V Edge AI SoC
+
+[![RV32I and SoC verification](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/actions/workflows/verify.yml) [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/blob/main/LICENSE)
 
 [**Explore the SoC**](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/tree/main/edge) · [Processor RTL](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction) · [Passing system regression](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/actions/runs/49162533638)
 
@@ -69,10 +71,10 @@ Both four-lane variants met a 10 ns target; the isolated design reported +6.7202
 
 | Project | Engineering focus |
 |---|---|
-| [Artix-7 calculator](projects/artix.md) | Verilog datapath, physical FPGA bring-up and pin-level debug |
-| [Krishibodh](projects/krishibodh.md) | Arduino/Raspberry Pi closed-loop farm automation and plant imaging |
-| [Zero Trust IoT](projects/iot.md) | ESP32 devices, MQTT control, authentication and hash-linked event logging |
+| [Artix-7 calculator](https://github.com/Nitishkumar-eng/Nitishkumar-eng/blob/main/projects/artix.md) | Verilog datapath, physical FPGA bring-up and pin-level debug |
+| [Krishibodh](https://github.com/Nitishkumar-eng/Nitishkumar-eng/blob/main/projects/krishibodh.md) | Arduino/Raspberry Pi closed-loop farm automation and plant imaging |
+| [Zero Trust IoT](https://github.com/Nitishkumar-eng/Nitishkumar-eng/blob/main/projects/iot.md) | ESP32 devices, MQTT control, authentication and hash-linked event logging |
 
 ## Reproduce the results
 
-See [verification.md](verification.md) for test commands, tool versions and expected results across the seven VLSI repositories. Each core project includes implementation and verification sources, an MIT license, and CI evidence. Simulation, synthesis estimates, routed estimates and physical board results are distinguished throughout the portfolio.
+See [verification.md](https://github.com/Nitishkumar-eng/Nitishkumar-eng/blob/main/verification.md) for test commands, tool versions and expected results across the seven VLSI repositories. Each core project includes implementation and verification sources, an MIT license, and CI evidence. Simulation, synthesis estimates, routed estimates and physical board results are distinguished throughout the portfolio.
