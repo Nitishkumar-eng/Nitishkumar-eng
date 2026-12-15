@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="212" viewBox="0 0 400 212">
+<title>DMA transfer cycles</title>
+<rect x="5" y="5" width="390" height="202" rx="10" fill="#11283e" stroke="none"/>
+<text x="24" y="38" fill="#f7fafc" font-family="Arial, Helvetica, sans-serif" font-size="18" letter-spacing="0" font-weight="700" text-anchor="start">DMA transfer cycles</text>
+<text x="375" y="39" fill="#78e3c5" font-family="Arial, Helvetica, sans-serif" font-size="22" letter-spacing="-0.5" font-weight="700" text-anchor="end">-30.4%</text>
+<text x="24" y="66" fill="#c6d6e1" font-family="Arial, Helvetica, sans-serif" font-size="14" letter-spacing="0" font-weight="400" text-anchor="start">RTL simulation · 816 bytes across four seeds</text>
+<text x="24" y="104" fill="#f7fafc" font-family="Arial, Helvetica, sans-serif" font-size="14" letter-spacing="0" font-weight="400" text-anchor="start">Single bank</text>
+<rect x="128" y="91" width="169.0" height="15" rx="2" fill="#85a6c2" stroke="none"/>
+<text x="375" y="104" fill="#f7fafc" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="0" font-weight="700" text-anchor="end">1,205</text>
+<text x="24" y="143" fill="#f7fafc" font-family="Arial, Helvetica, sans-serif" font-size="14" letter-spacing="0" font-weight="400" text-anchor="start">Two banks</text>
+<rect x="128" y="130" width="117.669" height="15" rx="2" fill="#78e3c5" stroke="none"/>
+<text x="375" y="143" fill="#f7fafc" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="0" font-weight="700" text-anchor="end">839</text>
+<text x="24" y="184" fill="#c6d6e1" font-family="Arial, Helvetica, sans-serif" font-size="14" letter-spacing="0" font-weight="400" text-anchor="start">Cycles to completion · lower is better</text>
+</svg>
