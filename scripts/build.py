@@ -200,7 +200,7 @@ def cover(mobile):
         d.label(33,159,tagline,18,navy,700)
         d.label(33,192,degree,16,steel)
         package(d,676,102,.855)
-    d.save('assets/banners/'+('mobile' if mobile else 'profile')+'.svg')
+    d.save('assets/banners/'+('mobile' if mobile else 'profile')+'-studies.svg')
 
 
 def serif_name(d,x,y,size):
@@ -297,7 +297,7 @@ def panel(key,small):
         }
         for i,t in enumerate(captions[key]):
             d.label(20,h-45+i*24,t,16 if i==0 else 15,ink if i==0 else soft,700 if i==0 else 400)
-    d.save('assets/projects/'+key+('-small' if small else '')+'.svg')
+    d.save('assets/projects/'+key+('-small' if small else '-studies' if key in ('edge','quad') else '')+'.svg')
 
 
 skills=[
@@ -328,6 +328,10 @@ def practice(small):
 
 def picture(path,alt,width=100,small=None):
     small=small or path+'-small'
+    if path=='banners/profile':
+        small+='-studies'
+    if path in ('banners/profile','projects/quad','projects/edge'):
+        path+='-studies'
     return (f'<picture><source media="(max-width: 940px)" srcset="assets/{small}.svg">'
             f'<img width="{width}%" src="assets/{path}.svg" alt="{escape(alt)}"></picture>')
 
