@@ -1,80 +1,47 @@
-# Nitishkumar Patil
+<p>
+<picture>
+  <source media="(max-width: 620px)" srcset="assets/banners/mobile.svg">
+  <img width="100%" src="assets/banners/profile.svg" alt="Nitishkumar Patil · RTL Design · Design Verification · SoC Architecture · Final-year B.E. Electronics and Communication Engineering · Class of 2027   ·   Bengaluru, India">
+</picture>
+</p>
 
-**RTL Design · Design Verification · SoC Architecture**
+I study ECE at MVJ College of Engineering. I build RISC-V systems and use simulation, formal proofs and physical design reports to test architectural decisions.
 
-Final-year B.E. Electronics & Communication Engineering · MVJCE, Bengaluru · Class of 2027
+**Open to RTL design and verification internships and 2027 graduate roles.**
 
-I design digital hardware in SystemVerilog, verify it against independent reference models, and investigate architectural trade-offs through simulation, formal checks and physical implementation.
+[LinkedIn](https://linkedin.com/in/nitish-patil0314) · [Project directory](docs/projects.md) · [Test commands](verification.md)
 
-**Open to 2027 graduate and internship opportunities** in RTL design, design verification, SoC design and semiconductor engineering.
+## Selected work
 
-[LinkedIn](https://linkedin.com/in/nitish-patil0314) · [Verification & reproducibility](https://github.com/Nitishkumar-eng/Nitishkumar-eng/blob/main/verification.md) · [Hardware projects](#hardware-and-embedded-projects)
+<p align="center">
+<a href="https://github.com/Nitishkumar-eng/Multi-Core-RISC-V-NoC-SoC"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/quad-dark.svg"><img width="378" src="assets/projects/quad.svg" alt="Multi-core RISC-V NoC SoC · Four RV32I cores on a wormhole mesh 3.98× RTL speedup · 4 vs 1 worker 4,096 inputs · XY reduction · seed 0"></picture></a>
+<a href="https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/tree/main/edge"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/edge-dark.svg"><img width="378" src="assets/projects/edge.svg" alt="RISC-V Edge AI SoC · Firmware loads INT8 weights through DMA 30/30 bit-exact score vectors RTL simulation · Iris holdout · seed 42"></picture></a>
+<a href="https://github.com/Nitishkumar-eng/RISC-V-L1-Cache-Controller-AXI4"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/cache-dark.svg"><img width="378" src="assets/projects/cache.svg" alt="RISC-V L1 data cache · AXI4 dirty miss and four-beat refill 85,616 requests checked RTL sweep · 48 cache configurations"></picture></a>
+<a href="https://github.com/Nitishkumar-eng/SiliconLens-EDA-Analysis-Toolkit"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/lens-dark.svg"><img width="378" src="assets/projects/lens.svg" alt="SiliconLens · Context checks before PPA comparisons 11 hardware repositories Archived reports + one FIFO rerun"></picture></a>
+</p>
 
----
+**Evidence**  ·  [Worker scaling](https://github.com/Nitishkumar-eng/Multi-Core-RISC-V-NoC-SoC/blob/993f47b5d36d03ff006b8662420489accd93e634/reports/results.csv)  ·  [Iris scores](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/blob/342b9d670990d3897bff5a8f454b01d6e1f88c14/edge/trained/results.txt)  ·  [Cache sweep](https://github.com/Nitishkumar-eng/RISC-V-L1-Cache-Controller-AXI4/blob/ef5fbb501496bacfa5502f25ebec2e672eec1708/reports/matrix.csv)  ·  [Source manifest](https://github.com/Nitishkumar-eng/SiliconLens-EDA-Analysis-Toolkit/blob/ee392bb78432c0ffc59efa2eb8ec995116166887/examples/sources.json)
 
-## Flagship project — RISC-V Edge AI SoC
+## Two design decisions
 
-[![RV32I and SoC verification](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/actions/workflows/verify.yml) [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/blob/main/LICENSE)
+<p align="center">
+<a href="https://github.com/Nitishkumar-eng/AXI4-Based-Multi-Channel-DMA-Controller/blob/19ef0895f4d57add75a7095933388342bd84b6b3/docs/results.md"><img width="378" src="assets/charts/dma.svg" alt="Pravaha RTL cycles, single vs dual bank, four seeds and 816 bytes total. 1205 vs 839."></a>
+<a href="https://github.com/Nitishkumar-eng/Energy-Efficient-INT8-Neural-Network-Accelerator/blob/e242c47086567d179271debc8c454e4b359d74f4/ppa/routed.md"><img width="378" src="assets/charts/int8.svg" alt="INT8 post-route estimated mW, baseline vs isolated, 256 sparse packets. 0.8029834 vs 0.8311893."></a>
+</p>
 
-[**Explore the SoC**](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/tree/main/edge) · [Processor RTL](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction) · [Passing system regression](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/actions/runs/49162533638)
+**Pravaha** overlaps reads and writes across two banks. The two-bank design finished sooner on every seed. [See the AXI transfers](https://github.com/Nitishkumar-eng/AXI4-Based-Multi-Channel-DMA-Controller/blob/19ef0895f4d57add75a7095933388342bd84b6b3/docs/waveforms/boundary-split.svg).
 
-A firmware-driven digital subsystem combining a three-stage RV32I processor, tournament branch prediction, Pravaha AXI4 DMA, a two-layer INT8 inference engine and AXI4-Lite/APB4 peripherals. Firmware stages the model, starts DMA, launches inference and checks results through scratch RAM and GPIO.
+**INT8** operand isolation raised estimated power on this sparse trace. For this workload, I’d keep the baseline. Both tiles used Nangate45 at 10 ns with post-route gate activity. [See the SiliconLens comparison budget](https://github.com/Nitishkumar-eng/SiliconLens-EDA-Analysis-Toolkit/blob/ee392bb78432c0ffc59efa2eb8ec995116166887/examples/portfolio.json).
 
-| Engineering result | Evidence |
-|---|---|
-| Processor correctness | 59,471 retired instructions checked against Unicorn **per predictor configuration** (178,413 across three modes) |
-| Microarchitecture trade-off | 33.4% fewer branch misses and 4.70% fewer cycles versus bimodal prediction on the original 17-program suite; higher FPGA logic cost |
-| Hardware/software integration | Two synthetic models, 36 configuration words, four DMA bursts and 16 inference results verified |
-| Trained-model inference | 30/30 bit-exact score vectors and 30/30 correct classifications on one held-out Iris split |
+## Engineering practice
 
-[Predictor benchmarks](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/blob/main/docs/results.md) · [Application workloads](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/blob/main/docs/workloads.md) · [Trained classifier](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/tree/main/edge/trained) · [Firmware](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/blob/main/edge/firmware.S)
+- **RTL and architecture** · SystemVerilog, RV32I pipelines, branch prediction and cache replacement.
+- **SoC integration** · AXI4 bursts, APB4 peripherals, DMA and clock-domain crossings.
+- **Verification** · UVM scoreboards, differential testing, scan ATPG, ECC injection and formal safety proofs.
+- **Implementation** · Yosys, OpenSTA and OpenROAD with Python and Tcl for repeatable analysis.
 
-<details>
-<summary>View DMA upload and inference waveform</summary>
+[Browse all projects and results](docs/projects.md) · [AXI4 test plan](https://github.com/Nitishkumar-eng/AXI4-UVM-Verification-IP/blob/f15390ca22825bf9f6d37fcc2d07737bf682443c/docs/verification-plan.md) · [FIFO proofs](https://github.com/Nitishkumar-eng/Asynchronous-FIFO/blob/712e6be99148b9daf47fbed5eec8f73aa77b5b2d/formal/results.txt) · [ECC fault tests](https://github.com/Nitishkumar-eng/SECDED-ECC-Memory-Controller/blob/a78497d659a0b0335e69eb2c63d4ad1c3fb83387/reports/verification.txt)
 
-[![DMA upload and first inference](https://raw.githubusercontent.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/main/edge/inference.svg)](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/tree/main/edge)
+### On the bench
 
-</details>
-
-The integrated SoC and trained classifier are verified in simulation; FPGA-targeted synthesis and a board-build flow are available, but physical board validation is not yet claimed.
-
-## Selected RTL and verification projects
-
-| Project | Architecture and verified results |
-|---|---|
-| [**AXI4 UVM Verification IP**](https://github.com/Nitishkumar-eng/AXI4-UVM-Verification-IP) | Reusable active/passive agents, constrained-random stimulus, ID-aware monitor, byte-level scoreboard and assertions. **432 transactions**, 18/18 defined cross-coverage bins per seed, seven detected fault scenarios and 22 corrupted words. [Verification plan](https://github.com/Nitishkumar-eng/AXI4-UVM-Verification-IP/blob/main/docs/verification-plan.md) |
-| [**Pravaha — AXI4 Multi-Channel DMA**](https://github.com/Nitishkumar-eng/AXI4-Based-Multi-Channel-DMA-Controller) | Round-robin arbitration, independent read/write engines, 4 KiB boundary handling and dual-bank buffering. **30.4% fewer transfer cycles** versus single-bank operation across four stall patterns. [Benchmark](https://github.com/Nitishkumar-eng/AXI4-Based-Multi-Channel-DMA-Controller/blob/main/docs/results.md) |
-| [**INT8 Neural Network Accelerator**](https://github.com/Nitishkumar-eng/Energy-Efficient-INT8-Neural-Network-Accelerator) | Four pipelined MAC lanes, local model storage and shared two-layer inference. **337 end-to-end inferences**, 4,224 bit-exact tile outputs and 11-cycle inference latency. [Architecture](https://github.com/Nitishkumar-eng/Energy-Efficient-INT8-Neural-Network-Accelerator/blob/main/docs/architecture.md) |
-| [**AXI4-Lite to APB4 Subsystem**](https://github.com/Nitishkumar-eng/AXI4-Lite-to-APB4-SoC-Subsystem) | Independent AW/W buffering, GPIO, interrupt timer and scratch RAM. **669 verified transactions**, all 16 byte masks and 1,294 APB wait cycles. [Waveforms](https://github.com/Nitishkumar-eng/AXI4-Lite-to-APB4-SoC-Subsystem/blob/main/docs/waveforms.md) |
-| [**Asynchronous FIFO**](https://github.com/Nitishkumar-eng/Asynchronous-FIFO) | Gray-code pointers and two-stage synchronizers. **6,144 verified word transfers**; unbounded safety proofs for 2×1 and 4×1 configurations, and a 16-step bounded check for 8×16. [Formal harness](https://github.com/Nitishkumar-eng/Asynchronous-FIFO/tree/main/formal) |
-| [**Synchronous FIFO — RTL to GDSII**](https://github.com/Nitishkumar-eng/Synchronous-FIFO) | Parameterized FIFO with reference-queue verification at three depths and **6,000 randomized cycles**. Nangate45 synthesis, placement, CTS, routing and GDSII generation. [Physical flow](https://github.com/Nitishkumar-eng/Synchronous-FIFO/tree/main/physical) |
-
-## Engineering trade-offs: from RTL activity to routed power
-
-The INT8 accelerator's operand-isolation experiment reduced multiplier-input transitions by **65.22%** at 75% activation sparsity. However, under the matched sparse workload, post-route VCD-annotated estimated power increased by **3.51%** (0.803 to 0.831 mW).
-
-Both four-lane variants met a 10 ns target; the isolated design reported +6.7202 ns setup slack and +0.0080 ns hold slack. This comparison illustrates why switching proxies, mapped power and routed power must be evaluated separately.
-
-[Pre-layout PPA](https://github.com/Nitishkumar-eng/Energy-Efficient-INT8-Neural-Network-Accelerator/blob/main/ppa/results.md) · [Post-route analysis](https://github.com/Nitishkumar-eng/Energy-Efficient-INT8-Neural-Network-Accelerator/blob/main/ppa/routed.md)
-
-## Technical focus
-
-| Area | Methods and tools |
-|---|---|
-| RTL & architecture | Verilog, SystemVerilog, RV32I, pipelines, branch prediction, DMA, fixed-point arithmetic |
-| Design verification | UVM, SVA, constrained random, functional coverage, scoreboards, differential verification, fault injection |
-| SoC & interfaces | AXI4, AXI4-Lite, APB4, CDC, memory-mapped I/O, RISC-V assembly |
-| Formal & implementation | Yosys, Berkeley ABC/PDR, SAT, OpenSTA, OpenROAD, Nangate45, Xilinx 7-series synthesis |
-| Automation | Python, Tcl, Icarus Verilog, Verilator, GNU Make, Docker, GitHub Actions |
-
-## Hardware and embedded projects
-
-| Project | Engineering focus |
-|---|---|
-| [Artix-7 calculator](https://github.com/Nitishkumar-eng/Nitishkumar-eng/blob/main/projects/artix.md) | Verilog datapath, physical FPGA bring-up and pin-level debug |
-| [Krishibodh](https://github.com/Nitishkumar-eng/Nitishkumar-eng/blob/main/projects/krishibodh.md) | Arduino/Raspberry Pi closed-loop farm automation and plant imaging |
-| [Zero Trust IoT](https://github.com/Nitishkumar-eng/Nitishkumar-eng/blob/main/projects/iot.md) | ESP32 devices, MQTT control, authentication and hash-linked event logging |
-
-## Reproduce the results
-
-See [verification.md](https://github.com/Nitishkumar-eng/Nitishkumar-eng/blob/main/verification.md) for test commands, tool versions and expected results across the seven VLSI repositories. Each core project includes implementation and verification sources, an MIT license, and CI evidence. Simulation, synthesis estimates, routed estimates and physical board results are distinguished throughout the portfolio.
+[Artix-7 calculator](projects/artix.md) · [Krishibodh automation](projects/krishibodh.md) · [ESP32 and MQTT prototype](projects/iot.md)

@@ -1,0 +1,207 @@
+{
+  "projects": [
+    {
+      "id": "quad",
+      "repo": "Multi-Core-RISC-V-NoC-SoC",
+      "revision": "993f47b5d36d03ff006b8662420489accd93e634",
+      "title": "Multi-core RISC-V NoC SoC",
+      "domain": "Multicore architecture",
+      "description": "Four RV32I tiles share a 2 × 2 wormhole mesh. Each tile serves remote accesses to its own 1 KiB scratchpad.",
+      "report": "reports/results.csv",
+      "scope": "RTL · XY routing, seed 0. One and four workers return the same sum over 4,096 inputs.",
+      "trace": "reports/wave.svg"
+    },
+    {
+      "id": "edge",
+      "repo": "RISC-V-Dynamic-Branch-Prediction",
+      "revision": "342b9d670990d3897bff5a8f454b01d6e1f88c14",
+      "title": "RISC-V Edge AI SoC",
+      "domain": "Hardware / software",
+      "description": "RV32I firmware stages weights in SRAM. Pravaha DMA loads a two-layer INT8 network and firmware writes the scores to APB RAM.",
+      "report": "edge/trained/results.txt",
+      "scope": "RTL · One stratified Iris split, seed 42. The checker compares integer scores against Python and classifications against labels.",
+      "trace": "edge/inference.svg"
+    },
+    {
+      "id": "cache",
+      "repo": "RISC-V-L1-Cache-Controller-AXI4",
+      "revision": "ef5fbb501496bacfa5502f25ebec2e672eec1708",
+      "title": "RISC-V L1 data cache",
+      "domain": "Memory systems",
+      "description": "A blocking 1–8 KiB cache supports one, two or four ways, LRU replacement and both write policies. DMA staging and MMIO bypass the cache.",
+      "report": "reports/matrix.csv",
+      "scope": "RTL · The sweep counts requests across all capacity, associativity and write-policy combinations. The UVM run is separate.",
+      "trace": "reports/dirty.svg"
+    },
+    {
+      "id": "lens",
+      "repo": "SiliconLens-EDA-Analysis-Toolkit",
+      "revision": "ee392bb78432c0ffc59efa2eb8ec995116166887",
+      "title": "SiliconLens",
+      "domain": "EDA automation",
+      "description": "Python and Tcl collect tool reports. The analysis checks experiment compatibility before calculating deltas, recording history and generating HTML.",
+      "report": "examples/sources.json",
+      "scope": "Report analysis · Only the FIFO synthesis runs afresh. Other inputs are archived evidence. The INT8 power change exceeds the configured budget.",
+      "trace": "examples/portfolio.json"
+    },
+    {
+      "id": "cpu",
+      "repo": "RISC-V-Dynamic-Branch-Prediction",
+      "revision": "342b9d670990d3897bff5a8f454b01d6e1f88c14",
+      "title": "RV32I processor",
+      "domain": "Processors and interconnect",
+      "description": "Three-stage pipeline with tournament prediction and differential checking against Unicorn.",
+      "report": "docs/results.md",
+      "scope": "RTL · The original 17 programs took 6,898 hybrid cycles versus 7,238 bimodal. Application kernels are separate.",
+      "trace": "docs/architecture.svg"
+    },
+    {
+      "id": "noc",
+      "repo": "Network-on-Chip-Virtual-Channel-Router",
+      "revision": "b609741c1d202e2b4cfcf9f0ff40fa76a552aabf",
+      "title": "Virtual-channel router",
+      "domain": "Processors and interconnect",
+      "description": "Credit flow control and XY or west-first routing on 2 × 2 and 4 × 4 meshes.",
+      "report": "reports/results.csv",
+      "scope": "RTL · 122,632 packets across 64 runs. Zero losses, duplicates or within-packet order errors. The sweep recorded 112 packet overtakes.",
+      "trace": "reports/traffic.svg"
+    },
+    {
+      "id": "dma",
+      "repo": "AXI4-Based-Multi-Channel-DMA-Controller",
+      "revision": "19ef0895f4d57add75a7095933388342bd84b6b3",
+      "title": "Pravaha AXI4 DMA",
+      "domain": "Processors and interconnect",
+      "description": "Round-robin channel selection with overlapping reads and writes.",
+      "report": "docs/results.md",
+      "scope": "RTL · Three 68-byte copies per seed with identical backpressure seeds in both designs.",
+      "trace": "docs/waveforms/boundary-split.svg"
+    },
+    {
+      "id": "apb",
+      "repo": "AXI4-Lite-to-APB4-SoC-Subsystem",
+      "revision": "a31537f9e338f065ca4f96496ae81b82c3be4e27",
+      "title": "AXI4-Lite to APB4",
+      "domain": "Processors and interconnect",
+      "description": "A bridge buffers address and data independently and drives GPIO, timer and scratch RAM.",
+      "report": "docs/architecture.svg",
+      "scope": "The waveform covers a write with data arriving before its address.",
+      "trace": "docs/write.svg"
+    },
+    {
+      "id": "int8",
+      "repo": "Energy-Efficient-INT8-Neural-Network-Accelerator",
+      "revision": "e242c47086567d179271debc8c454e4b359d74f4",
+      "title": "INT8 neural accelerator",
+      "domain": "Datapaths and implementation",
+      "description": "Two dense layers share a four-lane MAC tile. The power experiment isolates the tile.",
+      "report": "ppa/routed.md",
+      "scope": "OpenROAD · Nangate45 typical, 10 ns, extracted parasitics and zero-delay gate VCD. The estimate excludes delay-dependent glitches.",
+      "trace": "docs/waveforms/isolation.svg"
+    },
+    {
+      "id": "aes",
+      "repo": "AES-128-Hardware-Accelerator",
+      "revision": "7d132006fc09bd0522e16e711a0186876de3ceb7",
+      "title": "AES-128 accelerator",
+      "domain": "Datapaths and implementation",
+      "description": "A reused round and an unrolled pipeline implement the same encryption function.",
+      "report": "reports/verification.txt",
+      "scope": "RTL · With continuous traffic and no stalls, the designs accept blocks every 10 cycles and every cycle respectively. Both first transfer at edge 11.",
+      "trace": "reports/transfers.svg"
+    },
+    {
+      "id": "sync",
+      "repo": "Synchronous-FIFO",
+      "revision": "905ee81fbe881f7ed37d5579e5a05e8c7895df28",
+      "title": "Synchronous FIFO",
+      "domain": "Datapaths and implementation",
+      "description": "Parameterized queue with a reference model and a Nangate45 physical design flow.",
+      "report": "physical/constraint.sdc",
+      "scope": "The clock constraint is a design target. The physical flow runs in CI."
+    },
+    {
+      "id": "vip",
+      "repo": "AXI4-UVM-Verification-IP",
+      "revision": "f15390ca22825bf9f6d37fcc2d07737bf682443c",
+      "title": "AXI4 UVM verification IP",
+      "domain": "Verification and reliability",
+      "description": "Active and passive agents, ID tracking, assertions and a byte scoreboard check burst traffic.",
+      "report": "docs/verification-plan.md",
+      "scope": "The directed read waveform shows reversed responses for outstanding requests. Coverage applies to the defined test plan.",
+      "trace": "docs/waveforms/reads.svg"
+    },
+    {
+      "id": "ecc",
+      "repo": "SECDED-ECC-Memory-Controller",
+      "revision": "a78497d659a0b0335e69eb2c63d4ad1c3fb83387",
+      "title": "SECDED memory controller",
+      "domain": "Verification and reliability",
+      "description": "Background scrubbing and fault injection exercise correction and preservation of uncorrectable words.",
+      "report": "reports/verification.txt",
+      "scope": "RTL · Across four payloads, 156 single-bit repairs and 2,964 detected double-bit cases. The separate formal proof covers the combinational codec.",
+      "trace": "reports/scrub.svg"
+    },
+    {
+      "id": "dft",
+      "repo": "DFT-Scan-ATPG-Fault-Simulator",
+      "revision": "bb932826f0dd032bfbc7e1265670e55f083b133a",
+      "title": "Scan insertion and ATPG",
+      "domain": "Verification and reliability",
+      "description": "Scan insertion, stuck-at simulation and pattern compaction for an accumulator.",
+      "report": "reports/faults.csv",
+      "scope": "Fault simulation · 245 of 248 modeled faults detected. The denominator includes three untestable faults.",
+      "trace": "reports/scan.svg"
+    },
+    {
+      "id": "async",
+      "repo": "Asynchronous-FIFO",
+      "revision": "712e6be99148b9daf47fbed5eec8f73aa77b5b2d",
+      "title": "Asynchronous FIFO",
+      "domain": "Verification and reliability",
+      "description": "Gray pointers cross independent clocks through two-stage synchronizers.",
+      "report": "formal/results.txt",
+      "scope": "Formal · ABC PDR proved safety at depths 2 and 4 with one-bit data. The 8 × 16 check is bounded to 16 steps. Analog metastability is outside this model."
+    },
+    {
+      "id": "match",
+      "repo": "MSRIT_IDEATHON",
+      "revision": "b16b0776dd02beb7d4a81fd2eb881eb58dd453ae",
+      "title": "Document compliance analyzer",
+      "domain": "Other software",
+      "description": "Compares document structure and formatting with a template."
+    },
+    {
+      "id": "shop",
+      "repo": "shree",
+      "revision": "c1521fb40f485e1e57cca1a58f95c291dbf4b3fd",
+      "title": "Shree",
+      "domain": "Other software",
+      "description": "An e-commerce application with order tracking and invoicing."
+    }
+  ],
+  "measurements": {
+    "reduction": [
+      45101,
+      11344
+    ],
+    "iris": [
+      30,
+      30
+    ],
+    "cache": [
+      85616,
+      48
+    ],
+    "sources": 11,
+    "budget": 2,
+    "dma": [
+      1205,
+      839
+    ],
+    "int8": [
+      0.8029834,
+      0.8311893
+    ]
+  }
+}
