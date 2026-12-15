@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="183" viewBox="0 0 220 183">
+<title>SiliconLens</title>
+<rect x="0" y="0" width="220" height="183" rx="12" fill="#f1f3f5" stroke="none"/>
+<text x="14" y="30" fill="#11283e" font-family="Arial, Helvetica, sans-serif" font-size="20" letter-spacing="-0.6" font-weight="700" text-anchor="start">SiliconLens</text>
+<text x="14" y="53" fill="#11283e" font-family="Arial, Helvetica, sans-serif" font-size="20" letter-spacing="-0.6" font-weight="700" text-anchor="start">EDA analysis</text>
+<path d="M194 23l11 -11m-10 0h10v10" fill="none" stroke="#006e62" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="14" y="98" fill="#006e62" font-family="Arial, Helvetica, sans-serif" font-size="28" letter-spacing="-1" font-weight="700" text-anchor="start">11</text>
+<text x="14" y="130" fill="#476682" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="0" font-weight="700" text-anchor="start">Archived reports</text>
+<text x="14" y="152" fill="#476682" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="0" font-weight="400" text-anchor="start">One FIFO rerun</text>
+<text x="14" y="174" fill="#476682" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="0" font-weight="400" text-anchor="start"></text>
+</svg>

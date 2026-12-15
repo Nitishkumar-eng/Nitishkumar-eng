@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="94" viewBox="0 0 840 94">
+<title>Engineering results</title>
+<rect x="0" y="0" width="840" height="94" rx="12" fill="#f4f7fa" stroke="none"/>
+<text x="25" y="44" fill="#006e62" font-family="Arial, Helvetica, sans-serif" font-size="35" letter-spacing="-1" font-weight="700" text-anchor="start">3.98×</text>
+<text x="25" y="67" fill="#476682" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="0" font-weight="400" text-anchor="start">RTL speedup</text>
+<path d="M213 18v53" fill="none" stroke="#c6d6e1" stroke-width="1" stroke-linejoin="round"/>
+<text x="232" y="44" fill="#006e62" font-family="Arial, Helvetica, sans-serif" font-size="35" letter-spacing="-1" font-weight="700" text-anchor="start">30/30</text>
+<text x="232" y="67" fill="#476682" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="0" font-weight="400" text-anchor="start">Iris score matches</text>
+<path d="M420 18v53" fill="none" stroke="#c6d6e1" stroke-width="1" stroke-linejoin="round"/>
+<text x="439" y="44" fill="#006e62" font-family="Arial, Helvetica, sans-serif" font-size="35" letter-spacing="-1" font-weight="700" text-anchor="start">85,616</text>
+<text x="439" y="67" fill="#476682" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="0" font-weight="400" text-anchor="start">Cache requests</text>
+<path d="M627 18v53" fill="none" stroke="#c6d6e1" stroke-width="1" stroke-linejoin="round"/>
+<text x="646" y="44" fill="#006e62" font-family="Arial, Helvetica, sans-serif" font-size="35" letter-spacing="-1" font-weight="700" text-anchor="start">11</text>
+<text x="646" y="67" fill="#476682" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="0" font-weight="400" text-anchor="start">EDA source repos</text>
+</svg>
