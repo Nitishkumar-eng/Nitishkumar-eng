@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="225" viewBox="0 0 220 225">
+<title>Multi-core RISC-V NoC SoC</title>
+<rect x="0" y="0" width="220" height="225" rx="12" fill="#11283e" stroke="none"/>
+<text x="14" y="30" fill="#f7fafc" font-family="Arial, Helvetica, sans-serif" font-size="20" letter-spacing="-0.6" font-weight="700" text-anchor="start">Multi-core</text>
+<text x="14" y="53" fill="#f7fafc" font-family="Arial, Helvetica, sans-serif" font-size="20" letter-spacing="-0.6" font-weight="700" text-anchor="start">RISC-V NoC SoC</text>
+<path d="M194 23l11 -11m-10 0h10v10" fill="none" stroke="#78e3c5" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M77 83 V121" fill="none" stroke="#78e3c5" stroke-width="2" stroke-linejoin="round"/>
+<path d="M143 83 V121" fill="none" stroke="#78e3c5" stroke-width="2" stroke-linejoin="round"/>
+<path d="M52 83 H168" fill="none" stroke="#78e3c5" stroke-width="2" stroke-linejoin="round"/>
+<rect x="73" y="79" width="8" height="8" rx="1" fill="#78e3c5" stroke="none"/>
+<rect x="139" y="79" width="8" height="8" rx="1" fill="#78e3c5" stroke="none"/>
+<rect x="15" y="72" width="48" height="22" rx="3" fill="#476682" stroke="none"/>
+<text x="39" y="88" fill="#f7fafc" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="0" font-weight="700" text-anchor="middle">RV32I</text>
+<rect x="157" y="72" width="48" height="22" rx="3" fill="#476682" stroke="none"/>
+<text x="181" y="88" fill="#f7fafc" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="0" font-weight="700" text-anchor="middle">RV32I</text>
+<path d="M52 121 H168" fill="none" stroke="#78e3c5" stroke-width="2" stroke-linejoin="round"/>
+<rect x="73" y="117" width="8" height="8" rx="1" fill="#78e3c5" stroke="none"/>
+<rect x="139" y="117" width="8" height="8" rx="1" fill="#78e3c5" stroke="none"/>
+<rect x="15" y="110" width="48" height="22" rx="3" fill="#476682" stroke="none"/>
+<text x="39" y="126" fill="#f7fafc" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="0" font-weight="700" text-anchor="middle">RV32I</text>
+<rect x="157" y="110" width="48" height="22" rx="3" fill="#476682" stroke="none"/>
+<text x="181" y="126" fill="#f7fafc" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="0" font-weight="700" text-anchor="middle">RV32I</text>
+<text x="14" y="162" fill="#c6d6e1" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="0" font-weight="700" text-anchor="start">4 vs 1 worker</text>
+<text x="14" y="184" fill="#c6d6e1" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="0" font-weight="400" text-anchor="start">4,096 inputs</text>
+<text x="14" y="206" fill="#c6d6e1" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="0" font-weight="400" text-anchor="start">XY · seed 0</text>
+</svg>

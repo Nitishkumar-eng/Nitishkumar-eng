@@ -21,3 +21,21 @@ openroad/orfs@sha256:f9aecc32b6c4557b4744998ac249704057c9962327a0437b569736573cb
 ```
 
 The standalone synthesis figures, routed standard-cell estimates and FPGA logic cell estimates use different technologies and constraints. Do not compare their area numbers directly. All SoC inference results are simulated. The separate Artix-7 calculator was tested on a physical board.
+
+## Additional verification suites
+
+These entries point to archived results. The commands run from each repository root after installing the dependencies in the linked project. Use the revision in the evidence URL for a like-for-like reproduction. The profile update checked reports without rerunning these suites.
+
+| Project | Run | Expected observation |
+| --- | --- | --- |
+| [Multi-core RISC-V NoC SoC](https://github.com/Nitishkumar-eng/Multi-Core-RISC-V-NoC-SoC) | `make test` then `make directed` | [XY reduction with seed 0 takes 45,101 cycles with one worker and 11,344 with four](https://github.com/Nitishkumar-eng/Multi-Core-RISC-V-NoC-SoC/blob/993f47b5d36d03ff006b8662420489accd93e634/reports/results.csv). The checked-in ROM supports simulation. |
+| [RISC-V L1 data cache](https://github.com/Nitishkumar-eng/RISC-V-L1-Cache-Controller-AXI4) | `make test` | [The RTL matrix totals 85,616 requests over 48 configurations](https://github.com/Nitishkumar-eng/RISC-V-L1-Cache-Controller-AXI4/blob/ef5fbb501496bacfa5502f25ebec2e672eec1708/reports/matrix.csv). UVM is a separate job. |
+| [Virtual-channel router](https://github.com/Nitishkumar-eng/Network-on-Chip-Virtual-Channel-Router) | `make test` then `python3 analysis/audit.py` | [64 runs deliver 122,632 packets with no loss, duplication or intra-packet errors](https://github.com/Nitishkumar-eng/Network-on-Chip-Virtual-Channel-Router/blob/b609741c1d202e2b4cfcf9f0ff40fa76a552aabf/reports/results.csv). There are 112 inter-packet overtakes. |
+| [Scan insertion and ATPG](https://github.com/Nitishkumar-eng/DFT-Scan-ATPG-Fault-Simulator) | `make check` | [245 of 248 modeled stuck-at faults are detected](https://github.com/Nitishkumar-eng/DFT-Scan-ATPG-Fault-Simulator/blob/bb932826f0dd032bfbc7e1265670e55f083b133a/reports/faults.csv). Three are untestable. |
+| [SECDED memory controller](https://github.com/Nitishkumar-eng/SECDED-ECC-Memory-Controller) | `make lint test` then `make formal` | [156 single-bit repairs and 2,964 detected double-bit cases](https://github.com/Nitishkumar-eng/SECDED-ECC-Memory-Controller/blob/a78497d659a0b0335e69eb2c63d4ad1c3fb83387/reports/verification.txt). The formal miter covers combinational logic. |
+| [AES-128 accelerator](https://github.com/Nitishkumar-eng/AES-128-Hardware-Accelerator) | `make test` then `make gate` | [The iterative and pipelined cores show 10 and 1 cycles between block transfers under continuous traffic](https://github.com/Nitishkumar-eng/AES-128-Hardware-Accelerator/blob/7d132006fc09bd0522e16e711a0186876de3ceb7/reports/verification.txt). |
+| [SiliconLens](https://github.com/Nitishkumar-eng/SiliconLens-EDA-Analysis-Toolkit) | `python3 -m unittest discover -s tests -v` then `python3 -m siliconlens report examples/portfolio.json` | [The source manifest spans 11 repositories](https://github.com/Nitishkumar-eng/SiliconLens-EDA-Analysis-Toolkit/blob/ee392bb78432c0ffc59efa2eb8ec995116166887/examples/sources.json). The routed INT8 power increase exceeds the 2% budget. The optional `--gate` deliberately returns failure. |
+
+## Check the portfolio
+
+Run `python3 scripts/check.py` in the profile repository to validate the local references and SVG structure. Add `--reports` to check the pinned public data online. This recalculates reported quantities independently of the rendering code. See the [project directory](docs/projects.md) for experiment conditions and source links.

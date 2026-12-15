@@ -1,31 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="304" viewBox="0 0 400 304">
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="294" viewBox="0 0 440 294">
 <title>Multi-core RISC-V NoC SoC</title>
-<rect x="5" y="5" width="390" height="294" rx="11" fill="#f2f6f9" stroke="#d8e2e9"/>
-<text x="25" y="32" fill="#006e62" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="1.4" font-weight="700" text-anchor="start">MULTICORE ARCHITECTURE</text>
-<path d="M358 35 l13 -13 m-11 0 h11 v11" fill="none" stroke="#006e62" stroke-width="2" stroke-linejoin="round"/>
-<text x="24" y="63" fill="#11283e" font-family="Arial, Helvetica, sans-serif" font-size="25" letter-spacing="-0.6" font-weight="700" text-anchor="start">Multi-core RISC-V NoC SoC</text>
-<path d="M127 102 H273" fill="none" stroke="#476682" stroke-width="2" stroke-linejoin="round"/>
-<path d="M153 102 V154" fill="none" stroke="#476682" stroke-width="2" stroke-linejoin="round"/>
-<rect x="147" y="96" width="12" height="12" rx="2" fill="#006e62" stroke="none"/>
-<path d="M247 102 V154" fill="none" stroke="#476682" stroke-width="2" stroke-linejoin="round"/>
-<rect x="241" y="96" width="12" height="12" rx="2" fill="#006e62" stroke="none"/>
-<rect x="35" y="88" width="92" height="28" rx="4" fill="#fff" stroke="#476682"/>
-<text x="81.0" y="107" fill="#11283e" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="0" font-weight="700" text-anchor="middle">RV32I</text>
-<rect x="273" y="88" width="92" height="28" rx="4" fill="#fff" stroke="#476682"/>
-<text x="319.0" y="107" fill="#11283e" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="0" font-weight="700" text-anchor="middle">RV32I</text>
-<path d="M127 154 H273" fill="none" stroke="#476682" stroke-width="2" stroke-linejoin="round"/>
-<path d="M153 102 V154" fill="none" stroke="#476682" stroke-width="2" stroke-linejoin="round"/>
-<rect x="147" y="148" width="12" height="12" rx="2" fill="#006e62" stroke="none"/>
-<path d="M247 102 V154" fill="none" stroke="#476682" stroke-width="2" stroke-linejoin="round"/>
-<rect x="241" y="148" width="12" height="12" rx="2" fill="#006e62" stroke="none"/>
-<rect x="35" y="140" width="92" height="28" rx="4" fill="#fff" stroke="#476682"/>
-<text x="81.0" y="159" fill="#11283e" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="0" font-weight="700" text-anchor="middle">RV32I</text>
-<rect x="273" y="140" width="92" height="28" rx="4" fill="#fff" stroke="#476682"/>
-<text x="319.0" y="159" fill="#11283e" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="0" font-weight="700" text-anchor="middle">RV32I</text>
-<text x="200" y="132" fill="#11283e" font-family="Arial, Helvetica, sans-serif" font-size="14" letter-spacing="0" font-weight="700" text-anchor="middle">2 × 2</text>
-<text x="200" y="194" fill="#476682" font-family="Arial, Helvetica, sans-serif" font-size="15" letter-spacing="0" font-weight="400" text-anchor="middle">Four RV32I cores on a wormhole mesh</text>
-<path d="M25 211 H375" fill="none" stroke="#d8e2e9" stroke-width="1" stroke-linejoin="round"/>
-<text x="24" y="251" fill="#006e62" font-family="Arial, Helvetica, sans-serif" font-size="32" letter-spacing="-1" font-weight="700" text-anchor="start">3.98×</text>
-<text x="374" y="248" fill="#11283e" font-family="Arial, Helvetica, sans-serif" font-size="15" letter-spacing="0" font-weight="700" text-anchor="end">RTL speedup · 4 vs 1 worker</text>
-<text x="25" y="278" fill="#476682" font-family="Arial, Helvetica, sans-serif" font-size="14" letter-spacing="0" font-weight="400" text-anchor="start">4,096 inputs · XY reduction · seed 0</text>
+<rect x="0" y="0" width="440" height="294" rx="12" fill="#11283e" stroke="none"/>
+<text x="21" y="31" fill="#78e3c5" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="1.35" font-weight="700" text-anchor="start">MULTICORE ARCHITECTURE</text>
+<path d="M403 34 l13 -13 m-12 0h12v12" fill="none" stroke="#78e3c5" stroke-width="2" stroke-linejoin="round"/>
+<text x="20" y="69" fill="#f7fafc" font-family="Arial, Helvetica, sans-serif" font-size="28" letter-spacing="-1" font-weight="700" text-anchor="start">Multi-core RISC-V NoC SoC</text>
+<path d="M149 117 V192" fill="none" stroke="#78e3c5" stroke-width="2" stroke-linejoin="round"/>
+<path d="M291 117 V192" fill="none" stroke="#78e3c5" stroke-width="2" stroke-linejoin="round"/>
+<path d="M117 117 H323" fill="none" stroke="#78e3c5" stroke-width="2" stroke-linejoin="round"/>
+<rect x="20" y="92" width="97" height="50" rx="5" fill="#234661" stroke="#6a90a9"/>
+<text x="68" y="112" fill="#f7fafc" font-family="Arial, Helvetica, sans-serif" font-size="14" letter-spacing="0" font-weight="700" text-anchor="middle">RV32I</text>
+<rect x="25" y="120" width="87" height="17" rx="2" fill="#132f46" stroke="none"/>
+<text x="68" y="133" fill="#c6d6e1" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="0" font-weight="400" text-anchor="middle">1 KiB RAM</text>
+<rect x="142" y="110" width="14" height="14" rx="2" fill="#78e3c5" stroke="none"/>
+<rect x="323" y="92" width="97" height="50" rx="5" fill="#234661" stroke="#6a90a9"/>
+<text x="371" y="112" fill="#f7fafc" font-family="Arial, Helvetica, sans-serif" font-size="14" letter-spacing="0" font-weight="700" text-anchor="middle">RV32I</text>
+<rect x="328" y="120" width="87" height="17" rx="2" fill="#132f46" stroke="none"/>
+<text x="371" y="133" fill="#c6d6e1" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="0" font-weight="400" text-anchor="middle">1 KiB RAM</text>
+<rect x="284" y="110" width="14" height="14" rx="2" fill="#78e3c5" stroke="none"/>
+<path d="M117 192 H323" fill="none" stroke="#78e3c5" stroke-width="2" stroke-linejoin="round"/>
+<rect x="20" y="167" width="97" height="50" rx="5" fill="#234661" stroke="#6a90a9"/>
+<text x="68" y="187" fill="#f7fafc" font-family="Arial, Helvetica, sans-serif" font-size="14" letter-spacing="0" font-weight="700" text-anchor="middle">RV32I</text>
+<rect x="25" y="195" width="87" height="17" rx="2" fill="#132f46" stroke="none"/>
+<text x="68" y="208" fill="#c6d6e1" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="0" font-weight="400" text-anchor="middle">1 KiB RAM</text>
+<rect x="142" y="185" width="14" height="14" rx="2" fill="#78e3c5" stroke="none"/>
+<rect x="323" y="167" width="97" height="50" rx="5" fill="#234661" stroke="#6a90a9"/>
+<text x="371" y="187" fill="#f7fafc" font-family="Arial, Helvetica, sans-serif" font-size="14" letter-spacing="0" font-weight="700" text-anchor="middle">RV32I</text>
+<rect x="328" y="195" width="87" height="17" rx="2" fill="#132f46" stroke="none"/>
+<text x="371" y="208" fill="#c6d6e1" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="0" font-weight="400" text-anchor="middle">1 KiB RAM</text>
+<rect x="284" y="185" width="14" height="14" rx="2" fill="#78e3c5" stroke="none"/>
+<text x="220" y="151" fill="#f7fafc" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="0" font-weight="700" text-anchor="middle">2 × 2 mesh</text>
+<text x="220" y="171" fill="#c6d6e1" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="0" font-weight="400" text-anchor="middle">VC0  /  VC1</text>
+<text x="20" y="249" fill="#f7fafc" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="0" font-weight="700" text-anchor="start">Four workers vs one on a wormhole mesh</text>
+<text x="20" y="273" fill="#c6d6e1" font-family="Arial, Helvetica, sans-serif" font-size="15" letter-spacing="0" font-weight="400" text-anchor="start">4,096 inputs · XY reduction · seed 0</text>
 </svg>

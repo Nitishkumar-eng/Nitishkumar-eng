@@ -67,25 +67,6 @@ degree = 'Final-year B.E. Electronics and Communication Engineering'
 place = 'Class of 2027   ·   Bengaluru, India'
 
 
-def hero(mobile):
-    w, h = (400,190) if mobile else (880,210)
-    d = Drawing(w,h,'Nitishkumar Patil')
-    if mobile:
-        emblem(d,352,41,.285)
-        d.label(20,54,'Nitishkumar Patil',32,white,700,-1)
-        d.label(20,87,tagline,14,mint,700)
-        d.label(20,118,'Final-year B.E. Electronics and',15,faint)
-        d.label(20,139,'Communication Engineering',15,faint)
-        d.label(20,168,place,14,white)
-    else:
-        emblem(d,738,105,.91)
-        d.label(38,76,'Nitishkumar Patil',54,white,700,-2)
-        d.label(40,112,tagline,20,mint,700,-.25)
-        d.label(40,154,degree,17,faint)
-        d.label(40,179,place,17,faint)
-    d.save('assets/banners/'+('mobile' if mobile else 'profile')+'.svg')
-
-
 def diagram(d, key, dark):
     ink, paper, accent, wire = (white,'#233e55',mint,'#89a8bc') if dark else (navy,'#fff',teal,steel)
 
@@ -144,24 +125,6 @@ features = {
 }
 
 
-def card(key,dark):
-    p = projects[key]
-    blurb,number,result,detail = features[key]
-    bg,ink,soft,accent,border = (navy,white,faint,mint,'#38536a') if dark else ('#f2f6f9',navy,steel,teal,'#d8e2e9')
-    d = Drawing(400,304,p['title'],None)
-    d.box(5,5,390,294,bg,11,border)
-    d.label(25,32,p['domain'].upper(),12,accent,700,1.4)
-    d.line('M358 35 l13 -13 m-11 0 h11 v11',accent,2)
-    d.label(24,63,p['title'],25,ink,700,-.6)
-    diagram(d,key,dark)
-    d.label(200,194,blurb,15,soft,400,0,'middle')
-    d.line('M25 211 H375',border)
-    d.label(24,251,number,32,accent,700,-1)
-    d.label(374,248,result,15,ink,700,0,'end')
-    d.label(25,278,detail,14,soft)
-    d.save('assets/projects/'+key+('-dark' if dark else '')+'.svg')
-
-
 def chart(key,title,labels,context,unit):
     a,b = m[key]
     delta = 100*(b/a-1)
@@ -193,20 +156,192 @@ def linked(key, label, field='report'):
     return f'[{label}]({evidence(key,field)})'
 
 
-def gallery(charts=False):
-    items = []
-    for key in (['dma','int8'] if charts else features):
-        if charts:
-            alt = chart_text[key]
-            image = f'<img width="378" src="assets/charts/{key}.svg" alt="{alt}">'
-            url = evidence(key)
+def package(d,x,y,scale):
+    d.parts.append(f'<g transform="translate({x},{y}) scale({scale})">')
+    for i in range(-4,5):
+        for j in range(-4,5):
+            d.box((i-j)*17-3,(i+j)*9+49,6,6,steel,3)
+    for z,w,bg,edge in [(35,182,steel,navy),(27,182,navy,steel),(2,158,'#80c9c1',navy),(-3,158,'#d2edeb',steel),(-26,119,steel,navy),(-34,119,navy,steel)]:
+        d.parts.append(f'<g transform="translate(0 {z}) scale(1 .52) rotate(45) translate({-w/2} {-w/2})">')
+        d.box(0,0,w,w,bg,2,edge)
+        if z==-34:
+            for i in range(4):
+                d.parts.append(f'<g transform="rotate({i*90} 59.5 59.5)">')
+                d.box(5,5,46,32,'#345671',1,'#82a5b7')
+                for j in range(6):
+                    d.line(f'M{10+j*7} 8 v26','#648ba5',2)
+                for j in range(4):
+                    d.box(6+j*12,42,9,9,'#477493')
+                d.line('M55 6 v49 H38',mint,1.4)
+                d.parts.append('</g>')
+        if z==-3:
+            for i in range(4):
+                d.parts.append(f'<g transform="rotate({90*i} 79 79)">')
+                for j in range(12):
+                    d.line(f'M{14+j*11} 4 v12 l6 6 v14',teal,1.5)
+                d.parts.append('</g>')
+        d.parts.append('</g>')
+    d.parts.append('</g>')
+
+def cover(mobile):
+    w,h=(400,206) if mobile else (840,224)
+    d=Drawing(w,h,'Nitishkumar Patil','#eaf0f4')
+    if mobile:
+        package(d,337,56,.345)
+        d.label(17,25,'BENGALURU, INDIA   /   CLASS OF 2027',11,teal,700,.58)
+        serif_name(d,15,79,36)
+        d.label(17,119,tagline,14,navy,700,-.25)
+        d.label(17,156,'Final-year B.E. Electronics and',16,steel)
+        d.label(17,178,'Communication Engineering',16,steel)
+    else:
+        d.line('M32 32h21',teal,3)
+        d.label(65,37,'BENGALURU, INDIA     /     CLASS OF 2027',13,teal,700,1.7)
+        serif_name(d,29,116,68)
+        d.label(33,159,tagline,18,navy,700)
+        d.label(33,192,degree,16,steel)
+        package(d,676,102,.855)
+    d.save('assets/banners/'+('mobile' if mobile else 'profile')+'.svg')
+
+
+def serif_name(d,x,y,size):
+    d.parts.append(f'<text x="{x}" y="{y}" font-family="Times New Roman,Times,serif" letter-spacing="{-size/32}" fill="{navy}" font-size="{size}">Nitishkumar <tspan font-style="italic" fill="{teal}">Patil</tspan></text>')
+
+
+def strip(mobile):
+    d=Drawing(400 if mobile else 840,155 if mobile else 94,'Engineering results','#f4f7fa')
+    for i,(val,label) in enumerate(zip([features[k][1] for k in features],['RTL speedup','Iris score matches','Cache requests','EDA source repos'])):
+        x=22+(i%2)*196 if mobile else 25+207*i
+        y=(i//2)*73 if mobile else 4
+        if (mobile and i%2) or (not mobile and i):
+            d.line(f'M{x-19} {y+14}v53',faint)
+        d.label(x,y+40,val,29 if mobile else 35,teal,700,-1)
+        d.label(x,y+63,label,15 if mobile else 16,steel)
+    d.save('assets/banners/results'+('-small' if mobile else '')+'.svg')
+
+
+def mesh(d):
+    # Local endpoints attach to a square of four routers.
+    for x in [149,291]:
+        d.line(f'M{x} 117 V192',mint,2)
+    for i,y in enumerate([117,192]):
+        d.line(f'M117 {y} H323',mint,2)
+        for j,x in enumerate([20,323]):
+            d.box(x,y-25,97,50,'#234661',5,'#6a90a9')
+            d.label(x+48,y-5,'RV32I',14,white,700,0,'middle')
+            d.box(x+5,y+3,87,17,'#132f46',2)
+            d.label(x+48,y+16,'1 KiB RAM',12,faint,400,0,'middle')
+            d.box(142+142*j,y-7,14,14,mint,2)
+    d.label(220,151,'2 × 2 mesh',16,white,700,0,'middle')
+    d.label(220,171,'VC0  /  VC1',13,faint,400,0,'middle')
+
+
+widths = dict(quad=55,edge=43,cache=43,lens=55)
+short = {
+    'quad': ('Multi-core','RISC-V NoC SoC','4 vs 1 worker','4,096 inputs','XY · seed 0'),
+    'edge': ('RISC-V','Edge AI SoC','Bit-exact Iris','score vectors','RTL · seed 42'),
+    'cache': ('RISC-V L1','data cache','AXI4 refill','48 RTL configs',''),
+    'lens': ('SiliconLens','EDA analysis','Archived reports','One FIFO rerun','')
+}
+
+
+def panel(key,small):
+    major=key in ('quad','edge')
+    w=widths[key]*(4 if small else 8)
+    h=(225 if major else 183) if small else (294 if major else 230)
+    dark=key=='quad'
+    ink=white if dark else navy
+    high=mint if dark else teal
+    soft=faint if dark else steel
+    d=Drawing(w,h,projects[key]['title'],dict(quad=navy,edge='#d9edea',cache='#e8eff5',lens='#f1f3f5')[key])
+    if small:
+        lines=short[key]
+        for i,t in enumerate(lines[:2]):
+            d.label(14,30+i*23,t,20,ink,700,-.6)
+        d.line(f'M{w-26} 23l11 -11m-10 0h10v10',high,1.6)
+        if major:
+            if dark:
+                for x in [77,143]:
+                    d.line(f'M{x} 83 V121',mint,2)
+                for y in (83,121):
+                    d.line(f'M52 {y} H168',mint,2)
+                    for x in [77,143]:
+                        d.box(x-4,y-4,8,8,mint,1)
+                    for x in [15,157]:
+                        d.box(x,y-11,48,22,steel,3)
+                        d.label(x+24,y+5,'RV32I',13,white,700,0,'middle')
+            else:
+                for x,y,t in [(14,71,'RV32I'),(100,71,'SRAM'),(100,112,'DMA'),(14,112,'INT8')]:
+                    d.box(x,y,58,25,teal,3)
+                    d.label(x+29,y+17,t,13,white,700,0,'middle')
+                d.line('M72 83h27l-4 -4m4 4l-4 4 M129 96v15l4 -4m-4 4l-4 -4 M100 124H73l4 -4m-4 4l4 4 M43 112V97l4 4m-4 -4l-4 4',steel,1.5)
         else:
-            url = repo(key)
-            alt = escape(projects[key]['title']+' · '+' '.join(features[key]))
-            image = (f'<picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/{key}-dark.svg">'
-                     f'<img width="378" src="assets/projects/{key}.svg" alt="{alt}"></picture>')
-        items.append(f'<a href="{url}">{image}</a>')
-    return '<p align="center">\n'+'\n'.join(items)+'\n</p>'
+            d.label(14,98,features[key][1],28,high,700,-1)
+        for i,t in enumerate(lines[2:]):
+            d.label(14,(162 if major else 130)+i*22,t,16,soft,700 if i==0 else 400)
+    else:
+        d.label(21,31,projects[key]['domain'].upper(),13,high,700,1.35)
+        d.line(f'M{w-37} 34 l13 -13 m-12 0h12v12',high,2)
+        d.label(20,69,projects[key]['title'],28 if major else 24,ink,700,-1)
+        if dark:
+            mesh(d)
+        else:
+            factor=min(1,(w-6)/380)
+            d.parts.append(f'<g transform="translate({w/2-200*factor} {(154 if major else 121)-128*factor}) scale({factor})">')
+            diagram(d,key,dark)
+            d.parts.append('</g>')
+        captions={
+            'quad':('Four workers vs one on a wormhole mesh','4,096 inputs · XY reduction · seed 0'),
+            'edge':('DMA loads a two-layer INT8 model','Bit-exact Iris scores · RTL · seed 42'),
+            'cache':('Dirty writeback or clean bypass',features[key][3]),
+            'lens':('Context checks before PPA comparisons',features[key][3])
+        }
+        for i,t in enumerate(captions[key]):
+            d.label(20,h-45+i*24,t,16 if i==0 else 15,ink if i==0 else soft,700 if i==0 else 400)
+    d.save('assets/projects/'+key+('-small' if small else '')+'.svg')
+
+
+skills=[
+    ('Architecture','SystemVerilog · RV32I pipelines','Prediction · Cache replacement'),
+    ('Integration','AXI4 bursts · APB4 peripherals','DMA · Clock-domain crossings'),
+    ('Verification','UVM · Differential tests · Formal','Scan ATPG · ECC fault injection'),
+    ('Implementation','Yosys · OpenSTA · OpenROAD','Python · Tcl automation')
+]
+
+
+def practice(small):
+    d=Drawing(400 if small else 840,396 if small else 220,'Engineering practice','#edf3f6')
+    icons=['M0 0h26v26H0z M5 5h7v16H5z M16 5h5v7h-5z M16 17h5v4h-5z',
+           'M0 6h28l-6 -6m6 6l-6 6 M28 20H0l6 -6m-6 6l6 6',
+           'M0 18h6V4h9v14h9V4h5 M0 26h30',
+           'M0 0h26v26H0z M0 10h16V0 M10 10v16 M17 17h9']
+    for i,(title,l1,l2) in enumerate(skills):
+        x=20 if small else 26+(i%2)*421
+        y=30+(i*97 if small else 6+(i//2)*102)
+        d.parts.append(f'<g transform="translate({x} {y-9})">')
+        d.line(icons[i],teal,2)
+        d.parts.append('</g>')
+        d.label(x+48,y,title,19,navy,700,-.3)
+        d.label(x+48,y+25,l1,16,steel)
+        d.label(x+48,y+46,l2,16,steel)
+    d.save('assets/banners/practice'+('-small' if small else '')+'.svg')
+
+
+def picture(path,alt,width=100,small=None):
+    small=small or path+'-small'
+    return (f'<picture><source media="(max-width: 940px)" srcset="assets/{small}.svg">'
+            f'<img width="{width}%" src="assets/{path}.svg" alt="{escape(alt)}"></picture>')
+
+
+def gallery(charts=False):
+    if charts:
+        return '<p align="center">'+' '.join(
+            f'<a href="{evidence(k)}"><img width="350" src="assets/charts/{k}.svg" alt="{chart_text[k]}"></a>'
+            for k in chart_text)+'</p>'
+    cards=[]
+    for k,pct in widths.items():
+        alt=projects[k]['title']+' · '+' '.join(features[k])
+        cards.append(f'<a href="{repo(k)}">'+picture('projects/'+k,alt,pct)+'</a>')
+    return '\n\n'.join('<p align="center">'+' '.join(cards[i:i+2])+'</p>' for i in (0,2))
 
 
 chart_text = {
@@ -219,20 +354,15 @@ hardware = ('[Artix-7 calculator](projects/artix.md) · [Krishibodh automation](
 
 def profile():
     put('README.md', f"""
-<p>
-<picture>
-  <source media="(max-width: 620px)" srcset="assets/banners/mobile.svg">
-  <img width="100%" src="assets/banners/profile.svg" alt="Nitishkumar Patil · {tagline} · {degree} · {place}">
-</picture>
-</p>
+<p>{picture('banners/profile','Nitishkumar Patil · '+tagline+' · '+degree+' · '+place,100,'banners/mobile')}</p>
 
-I study ECE at MVJ College of Engineering. I build RISC-V systems and use simulation, formal proofs and physical design reports to test architectural decisions.
+I study ECE at MVJ College of Engineering. I build RISC-V systems and test design decisions with simulation, formal proofs and physical design reports.
 
 **Open to RTL design and verification internships and 2027 graduate roles.**
 
 [LinkedIn](https://linkedin.com/in/nitish-patil0314) · [Project directory](docs/projects.md) · [Test commands](verification.md)
 
-## Selected work
+<p>{picture('banners/results',' · '.join(v[1]+' '+v[2] for v in features.values()))}</p>
 
 {gallery()}
 
@@ -248,10 +378,7 @@ I study ECE at MVJ College of Engineering. I build RISC-V systems and use simula
 
 ## Engineering practice
 
-- **RTL and architecture** · SystemVerilog, RV32I pipelines, branch prediction and cache replacement.
-- **SoC integration** · AXI4 bursts, APB4 peripherals, DMA and clock-domain crossings.
-- **Verification** · UVM scoreboards, differential testing, scan ATPG, ECC injection and formal safety proofs.
-- **Implementation** · Yosys, OpenSTA and OpenROAD with Python and Tcl for repeatable analysis.
+<p>{picture('banners/practice',' · '.join(' / '.join(section) for section in skills))}</p>
 
 [Browse all projects and results](docs/projects.md) · {linked('vip','AXI4 test plan')} · {linked('async','FIFO proofs')} · {linked('ecc','ECC fault tests')}
 
@@ -317,11 +444,12 @@ if __name__ == '__main__':
     if len(sys.argv)>1:
         banner(sys.argv[1])
     else:
-        hero(False)
-        hero(True)
-        for key in features:
-            for dark in (False,True):
-                card(key,dark)
+        for small in (False,True):
+            cover(small)
+            strip(small)
+            practice(small)
+            for key in features:
+                panel(key,small)
         chart('dma','DMA transfer cycles',['Single bank','Two banks'],'RTL simulation · 816 bytes across four seeds','Cycles to completion · lower is better')
         chart('int8','INT8 tile power',['Baseline','Isolated'],'Post-route estimate · 256 sparse packets','mW · Nangate45 · 10 ns · gate VCD')
         banner('cache')

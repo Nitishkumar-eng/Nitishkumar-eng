@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="172" height="225" viewBox="0 0 172 225">
+<title>RISC-V Edge AI SoC</title>
+<rect x="0" y="0" width="172" height="225" rx="12" fill="#d9edea" stroke="none"/>
+<text x="14" y="30" fill="#11283e" font-family="Arial, Helvetica, sans-serif" font-size="20" letter-spacing="-0.6" font-weight="700" text-anchor="start">RISC-V</text>
+<text x="14" y="53" fill="#11283e" font-family="Arial, Helvetica, sans-serif" font-size="20" letter-spacing="-0.6" font-weight="700" text-anchor="start">Edge AI SoC</text>
+<path d="M146 23l11 -11m-10 0h10v10" fill="none" stroke="#006e62" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="14" y="71" width="58" height="25" rx="3" fill="#006e62" stroke="none"/>
+<text x="43" y="88" fill="#f7fafc" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="0" font-weight="700" text-anchor="middle">RV32I</text>
+<rect x="100" y="71" width="58" height="25" rx="3" fill="#006e62" stroke="none"/>
+<text x="129" y="88" fill="#f7fafc" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="0" font-weight="700" text-anchor="middle">SRAM</text>
+<rect x="100" y="112" width="58" height="25" rx="3" fill="#006e62" stroke="none"/>
+<text x="129" y="129" fill="#f7fafc" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="0" font-weight="700" text-anchor="middle">DMA</text>
+<rect x="14" y="112" width="58" height="25" rx="3" fill="#006e62" stroke="none"/>
+<text x="43" y="129" fill="#f7fafc" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="0" font-weight="700" text-anchor="middle">INT8</text>
+<path d="M72 83h27l-4 -4m4 4l-4 4 M129 96v15l4 -4m-4 4l-4 -4 M100 124H73l4 -4m-4 4l4 4 M43 112V97l4 4m-4 -4l-4 4" fill="none" stroke="#476682" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="14" y="162" fill="#476682" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="0" font-weight="700" text-anchor="start">Bit-exact Iris</text>
+<text x="14" y="184" fill="#476682" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="0" font-weight="400" text-anchor="start">score vectors</text>
+<text x="14" y="206" fill="#476682" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="0" font-weight="400" text-anchor="start">RTL · seed 42</text>
+</svg>
