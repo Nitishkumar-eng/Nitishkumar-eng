@@ -41,4 +41,4 @@ Use equal units and zero-based bars for direct comparisons. State which directio
 | Emphasis | Teal `#006e62` on light panels and mint `#78e3c5` on dark panels. Name each series in text. |
 | Cards | One architecture, one result and a short scope line. Link the full image to source and add a text link to evidence. |
 
-The project rows use 55% and 43% of the available column, reversing the order on the supporting row. The remaining space accommodates GitHub inline whitespace. Smaller screens use dedicated artwork through `picture` below 941 px. Charts wrap independently. Opaque panels keep contrast on light and dark pages. The exploded package in the header is an illustration, independent of the RTL measurements.
+The project rows use 55% and 43% of the available column, reversing the order on the supporting row. The remaining space accommodates GitHub inline whitespace. Smaller screens use dedicated artwork through `picture` below 941 px. Charts wrap independently. Opaque panels keep contrast on light and dark pages. The wafer in the header is an illustration, independent of the RTL measurements.
