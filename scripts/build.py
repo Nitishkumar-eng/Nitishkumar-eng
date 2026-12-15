@@ -88,10 +88,6 @@ def diagram(d, key, dark):
         d.label(200,132,'2 × 2',14,ink,700,0,'middle')
     elif key=='edge':
         node(25,88,86,'RV32I',True)
-        d.label(199,79,'Model staging',14,ink,700,0,'middle')
-        d.label(322,185,'Two layers',14,ink,700,0,'middle')
-        d.line('M44 116 V184 H154 l-5 -4 m5 4 l-5 4',wire,1.6)
-        node(155,170,108,'APB RAM')
         arrow(111,102,45)
         node(156,88,87,'SRAM')
         arrow(243,102,44)
@@ -160,43 +156,55 @@ def linked(key, label, field='report'):
     return f'[{label}]({evidence(key,field)})'
 
 
-def wafer(d,x,y,scale):
-    d.parts.append(f'<g transform="translate({x} {y}) scale({scale}) rotate(-15)">')
-    d.parts.append('<circle r="168" fill="#102336" stroke="#638699" stroke-width="1.2"/>')
-    for i in range(-10,11):
-        for j in range(-10,11):
-            if (abs(i)*15+6)**2+(abs(j)*15+6)**2 > 165**2:
-                continue
-            c=['#2d5773','#426c83','#284760','#5a8398'][(i*j+j*j)%4]
-            if (i,j)==(-4,-3):
-                c=mint
-                d.box(i*15-9,j*15-9,18,18,'none',1,mint)
-            d.box(i*15-6,j*15-6,12,12,c,1)
+def package(d,x,y,scale):
+    d.parts.append(f'<g transform="translate({x},{y}) scale({scale})">')
+    for i in range(-4,5):
+        for j in range(-4,5):
+            d.box((i-j)*17-3,(i+j)*9+49,6,6,steel,3)
+    for z,w,bg,edge in [(35,182,steel,navy),(27,182,navy,steel),(2,158,'#80c9c1',navy),(-3,158,'#d2edeb',steel),(-26,119,steel,navy),(-34,119,navy,steel)]:
+        d.parts.append(f'<g transform="translate(0 {z}) scale(1 .52) rotate(45) translate({-w/2} {-w/2})">')
+        d.box(0,0,w,w,bg,2,edge)
+        if z==-34:
+            for i in range(4):
+                d.parts.append(f'<g transform="rotate({i*90} 59.5 59.5)">')
+                d.box(5,5,46,32,'#345671',1,'#82a5b7')
+                for j in range(6):
+                    d.line(f'M{10+j*7} 8 v26','#648ba5',2)
+                for j in range(4):
+                    d.box(6+j*12,42,9,9,'#477493')
+                d.line('M55 6 v49 H38',mint,1.4)
+                d.parts.append('</g>')
+        if z==-3:
+            for i in range(4):
+                d.parts.append(f'<g transform="rotate({90*i} 79 79)">')
+                for j in range(12):
+                    d.line(f'M{14+j*11} 4 v12 l6 6 v14',teal,1.5)
+                d.parts.append('</g>')
+        d.parts.append('</g>')
     d.parts.append('</g>')
-
 
 def cover(mobile):
     w,h=(400,206) if mobile else (840,224)
-    d=Drawing(w,h,'Nitishkumar Patil',navy)
-    d.parts.append(f'<clipPath id="crop"><rect width="{w}" height="{h}" rx="12"/></clipPath><g clip-path="url(#crop)">')
+    d=Drawing(w,h,'Nitishkumar Patil','#eaf0f4')
     if mobile:
-        wafer(d,350,35,.42)
-        d.label(17,43,'Nitishkumar',38,white,700,-1.8)
-        d.label(17,83,'Patil',38,mint,700,-1.8)
-        d.label(109,79,'Class of 2027',15,faint)
-        d.label(17,116,tagline,14,white,700,-.25)
-        d.label(17,145,'Final-year B.E. Electronics and',15,faint)
-        d.label(17,165,'Communication Engineering',15,faint)
-        d.label(17,189,'Bengaluru, India',14,mint)
+        package(d,337,56,.345)
+        d.label(17,25,'BENGALURU, INDIA   /   CLASS OF 2027',11,teal,700,.58)
+        serif_name(d,15,79,36)
+        d.label(17,119,tagline,14,navy,700,-.25)
+        d.label(17,156,'Final-year B.E. Electronics and',16,steel)
+        d.label(17,178,'Communication Engineering',16,steel)
     else:
-        wafer(d,683,118,1)
-        d.label(32,66,'Nitishkumar',62,white,700,-3)
-        d.label(32,124,'Patil',62,mint,700,-3)
-        d.label(191,119,'Bengaluru, India   /   Class of 2027',16,faint)
-        d.label(34,164,tagline,18,white,700)
-        d.label(34,195,degree,15,faint)
-    d.parts.append('</g>')
+        d.line('M32 32h21',teal,3)
+        d.label(65,37,'BENGALURU, INDIA     /     CLASS OF 2027',13,teal,700,1.7)
+        serif_name(d,29,116,68)
+        d.label(33,159,tagline,18,navy,700)
+        d.label(33,192,degree,16,steel)
+        package(d,676,102,.855)
     d.save('assets/banners/'+('mobile' if mobile else 'profile')+'.svg')
+
+
+def serif_name(d,x,y,size):
+    d.parts.append(f'<text x="{x}" y="{y}" font-family="Times New Roman,Times,serif" letter-spacing="{-size/32}" fill="{navy}" font-size="{size}">Nitishkumar <tspan font-style="italic" fill="{teal}">Patil</tspan></text>')
 
 
 def strip(mobile):
@@ -223,9 +231,8 @@ def mesh(d):
             d.box(x+5,y+3,87,17,'#132f46',2)
             d.label(x+48,y+16,'1 KiB RAM',12,faint,400,0,'middle')
             d.box(142+142*j,y-7,14,14,mint,2)
-    d.label(220,140,'2 × 2 mesh',15,white,700,0,'middle')
-    d.label(220,159,'VC0 requests',13,mint,400,0,'middle')
-    d.label(220,176,'VC1 replies',13,mint,400,0,'middle')
+    d.label(220,151,'2 × 2 mesh',16,white,700,0,'middle')
+    d.label(220,171,'VC0  /  VC1',13,faint,400,0,'middle')
 
 
 widths = dict(quad=55,edge=43,cache=43,lens=55)
@@ -279,7 +286,7 @@ def panel(key,small):
             mesh(d)
         else:
             factor=min(1,(w-6)/380)
-            d.parts.append(f'<g transform="translate({w/2-200*factor} {(154 if major else 121)-(133 if major else 128)*factor}) scale({factor})">')
+            d.parts.append(f'<g transform="translate({w/2-200*factor} {(154 if major else 121)-128*factor}) scale({factor})">')
             diagram(d,key,dark)
             d.parts.append('</g>')
         captions={
