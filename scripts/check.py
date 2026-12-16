@@ -14,6 +14,18 @@ for path in root.glob('assets/**/*.svg'):
     assert svg.getroot().get('viewBox'), path
     assert not svg.findall('.//{*}script'), path
 
+# Inspect the active desktop graphics, including the stroke around every node.
+for filename, expected in [('edge-studies.svg',4), ('cache.svg',3)]:
+    svg = ElementTree.parse(root/'assets/projects'/filename)
+    _, _, width, height = map(float,svg.getroot().get('viewBox').split())
+    nodes = svg.findall('.//{*}rect')[1:]  # Exclude the background.
+    assert len(nodes)==expected and not svg.findall('.//*[@transform]'), filename
+    for node in nodes:
+        x,y,w,h = (float(node.get(k)) for k in ('x','y','width','height'))
+        radius = float(node.get('stroke-width','1'))/2
+        assert 16 <= x-radius and x+w+radius <= width-16, (filename,x,w)
+        assert 0 <= y-radius and y+h+radius <= height, (filename,y,h)
+
 for path in [root/'README.md', *root.glob('docs/*.md')]:
     for link in re.findall(r'\]\(([^)]+)\)|(?:srcset|src)="([^"]+)"',path.read_text()):
         url = ''.join(link)
