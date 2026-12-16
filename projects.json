@@ -56,6 +56,17 @@
       "trace": "docs/architecture.svg"
     },
     {
+      "id": "debug",
+      "repo": "RISC-V-Debug-Module-JTAG-DTM",
+      "revision": "ea56348eda64a24bca925ac8bfd5b5ab59a23dec",
+      "title": "RISC-V debug module and JTAG DTM",
+      "domain": "Processors and interconnect",
+      "description": "Single-hart debug subset with pin-level JTAG transport, halt/resume, register and memory access, and retirement-based stepping.",
+      "report": "reports/results.txt",
+      "scope": "RTL · 3,538 JTAG scans and 1,761 accepted DMI requests per run across three TCK periods. No OpenOCD, hardware probe or full debug specification compliance is claimed.",
+      "trace": "reports/step.svg"
+    },
+    {
       "id": "noc",
       "repo": "Network-on-Chip-Virtual-Channel-Router",
       "revision": "b609741c1d202e2b4cfcf9f0ff40fa76a552aabf",
@@ -141,6 +152,17 @@
       "report": "reports/verification.txt",
       "scope": "RTL · Across four payloads, 156 single-bit repairs and 2,964 detected double-bit cases. The separate formal proof covers the combinational codec.",
       "trace": "reports/scrub.svg"
+    },
+    {
+      "id": "bist",
+      "repo": "SRAM-BIST-BISR-Controller",
+      "revision": "2553f6cc5fd42342fbf0b948b334c4f28c39ca82",
+      "title": "SRAM BIST and BISR",
+      "domain": "Verification and reliability",
+      "description": "March C− testing, spare-row allocation and a logical retest through the host address translator.",
+      "report": "reports/verification.txt",
+      "scope": "RTL · 576 single faults detected, 512 primary-cell fault cases repaired and 120 two-row combinations repaired in the modeled 16 × 8 array. Repair is volatile; testing destroys memory contents.",
+      "trace": "reports/repair.svg"
     },
     {
       "id": "dft",
