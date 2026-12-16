@@ -67,7 +67,7 @@ degree = 'Final-year B.E. Electronics and Communication Engineering'
 place = 'Class of 2027   ·   Bengaluru, India'
 
 
-def diagram(d, key, dark):
+def diagram(d, key, dark, width=400, center=128):
     ink, paper, accent, wire = (white,'#233e55',mint,'#89a8bc') if dark else (navy,'#fff',teal,steel)
 
     def node(x,y,w,name,focus=False):
@@ -86,24 +86,32 @@ def diagram(d, key, dark):
             for x in (35,273):
                 node(x,y,92,'RV32I')
         d.label(200,132,'2 × 2',14,ink,700,0,'middle')
-    elif key=='edge':
-        node(25,88,86,'RV32I',True)
-        arrow(111,102,45)
-        node(156,88,87,'SRAM')
-        arrow(243,102,44)
-        node(287,88,87,'DMA')
-        d.line('M330 116 v23 l-4 -5 m4 5 l4 -5',wire,1.6)
-        node(287,140,87,'INT8',True)
-        d.line('M287 154 H68 V117 l-4 5 m4 -5 l4 5',wire,1.6)
-        d.label(172,147,'scores',13,ink,400,0,'middle')
-    elif key=='cache':
-        node(25,89,81,'Lookup')
-        arrow(106,103,43)
-        node(149,89,102,'Writeback',True)
-        arrow(251,103,43)
-        node(294,89,81,'Refill')
-        d.line('M65 117 V155 H335 V118 l-4 5 m4 -5 l4 5',wire,1.6)
-        d.label(200,148,'Clean miss',13,ink,400,0,'middle')
+    elif key in ('edge','cache'):
+        # Card and banner share the same logic. Lay out in local pixels,
+        # reserving padding on both edges before distributing the gaps.
+        pad = 20
+        if key=='edge':
+            left, mid, right = pad, width//2-39, width-pad-78
+            top, bottom = center-38, center+10
+            node(left,top,78,'RV32I',True)
+            arrow(left+78,top+14,mid-left-78)
+            node(mid,top,78,'SRAM')
+            arrow(mid+78,top+14,right-mid-78)
+            node(right,top,78,'DMA')
+            d.line(f'M{right+39} {top+28} v19 l-4 -5 m4 5 l4 -5',wire,1.6)
+            node(right,bottom,78,'INT8',True)
+            d.line(f'M{right} {bottom+14} H{left+39} V{top+29} l-4 5 m4 -5 l4 5',wire,1.6)
+            d.label(width//2-24,bottom+7,'scores',13,ink,400,0,'middle')
+        else:
+            left, mid, right = pad, width//2-47, width-pad-72
+            top, bypass = center-34, center+30
+            node(left,top,72,'Lookup')
+            arrow(left+72,top+14,mid-left-72)
+            node(mid,top,94,'Writeback',True)
+            arrow(mid+94,top+14,right-mid-94)
+            node(right,top,72,'Refill')
+            d.line(f'M{left+36} {top+28} V{bypass} H{right+36} V{top+29} l-4 5 m4 -5 l4 5',wire,1.6)
+            d.label(width//2,bypass-7,'Clean miss',13,ink,400,0,'middle')
     elif key=='lens':
         node(25,114,77,'Reports')
         arrow(102,128,30)
@@ -284,6 +292,8 @@ def panel(key,small):
         d.label(20,69,projects[key]['title'],28 if major else 24,ink,700,-1)
         if dark:
             mesh(d)
+        elif key in ('edge','cache'):
+            diagram(d,key,dark,width=w,center=154 if major else 121)
         else:
             factor=min(1,(w-6)/380)
             d.parts.append(f'<g transform="translate({w/2-200*factor} {(154 if major else 121)-128*factor}) scale({factor})">')
@@ -326,13 +336,17 @@ def practice(small):
     d.save('assets/banners/practice'+('-small' if small else '')+'.svg')
 
 
+# Approximate a 680px README column in GitHub's single- and two-column layouts.
+COMPACT_MEDIA = '(max-width: 743px), (min-width: 768px) and (max-width: 1079px)'
+
+
 def picture(path,alt,width=100,small=None):
     small=small or path+'-small'
     if path=='banners/profile':
         small+='-studies'
     if path in ('banners/profile','projects/quad','projects/edge'):
         path+='-studies'
-    return (f'<picture><source media="(max-width: 940px)" srcset="assets/{small}.svg">'
+    return (f'<picture><source media="{COMPACT_MEDIA}" srcset="assets/{small}.svg">'
             f'<img width="{width}%" src="assets/{path}.svg" alt="{escape(alt)}"></picture>')
 
 

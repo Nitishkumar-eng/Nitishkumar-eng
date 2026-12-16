@@ -4,15 +4,15 @@
 <text x="35" y="49" fill="#78e3c5" font-family="Arial, Helvetica, sans-serif" font-size="15" letter-spacing="1.5" font-weight="700" text-anchor="start">MEMORY SYSTEMS</text>
 <text x="34" y="103" fill="#f7fafc" font-family="Arial, Helvetica, sans-serif" font-size="38" letter-spacing="-0.8" font-weight="700" text-anchor="start">RISC-V L1 data cache</text>
 <g transform="translate(532 -34) scale(.85)">
-<rect x="25" y="89" width="81" height="28" rx="4" fill="#233e55" stroke="#89a8bc"/>
-<text x="65.5" y="108" fill="#f7fafc" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="0" font-weight="700" text-anchor="middle">Lookup</text>
-<path d="M106 103 h43 l-5 -4 m5 4 l-5 4" fill="none" stroke="#89a8bc" stroke-width="1.6" stroke-linejoin="round"/>
-<rect x="149" y="89" width="102" height="28" rx="4" fill="#78e3c5" stroke="#78e3c5"/>
-<text x="200.0" y="108" fill="#11283e" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="0" font-weight="700" text-anchor="middle">Writeback</text>
-<path d="M251 103 h43 l-5 -4 m5 4 l-5 4" fill="none" stroke="#89a8bc" stroke-width="1.6" stroke-linejoin="round"/>
-<rect x="294" y="89" width="81" height="28" rx="4" fill="#233e55" stroke="#89a8bc"/>
-<text x="334.5" y="108" fill="#f7fafc" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="0" font-weight="700" text-anchor="middle">Refill</text>
-<path d="M65 117 V155 H335 V118 l-4 5 m4 -5 l4 5" fill="none" stroke="#89a8bc" stroke-width="1.6" stroke-linejoin="round"/>
-<text x="200" y="148" fill="#f7fafc" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="0" font-weight="400" text-anchor="middle">Clean miss</text>
+<rect x="20" y="94" width="72" height="28" rx="4" fill="#233e55" stroke="#89a8bc"/>
+<text x="56.0" y="113" fill="#f7fafc" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="0" font-weight="700" text-anchor="middle">Lookup</text>
+<path d="M92 108 h61 l-5 -4 m5 4 l-5 4" fill="none" stroke="#89a8bc" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="153" y="94" width="94" height="28" rx="4" fill="#78e3c5" stroke="#78e3c5"/>
+<text x="200.0" y="113" fill="#11283e" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="0" font-weight="700" text-anchor="middle">Writeback</text>
+<path d="M247 108 h61 l-5 -4 m5 4 l-5 4" fill="none" stroke="#89a8bc" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="308" y="94" width="72" height="28" rx="4" fill="#233e55" stroke="#89a8bc"/>
+<text x="344.0" y="113" fill="#f7fafc" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="0" font-weight="700" text-anchor="middle">Refill</text>
+<path d="M56 122 V158 H344 V123 l-4 5 m4 -5 l4 5" fill="none" stroke="#89a8bc" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="200" y="151" fill="#f7fafc" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="0" font-weight="400" text-anchor="middle">Clean miss</text>
 </g>
 </svg>
