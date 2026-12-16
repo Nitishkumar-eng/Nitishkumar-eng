@@ -353,7 +353,7 @@ def picture(path,alt,width=100,small=None):
 def gallery(charts=False):
     if charts:
         return '<p align="center">'+' '.join(
-            f'<a href="{evidence(k)}"><img width="350" src="assets/charts/{k}.svg" alt="{chart_text[k]}"></a>'
+            f'<a href="{evidence(k)}"><img width="48%" src="assets/charts/{k}.svg" alt="{chart_text[k]}"></a>'
             for k in chart_text)+'</p>'
     cards=[]
     for k,pct in widths.items():
@@ -370,15 +370,24 @@ hardware = ('[Artix-7 calculator](projects/artix.md) · [Krishibodh automation](
             '[ESP32 and MQTT prototype](projects/iot.md)')
 
 
+portfolio_groups = [['Processor & interconnect',[['cpu','RV32I branch prediction'],['noc','NoC router'],['debug','JTAG debug']]],['SoC interfaces',[['dma','AXI4 DMA'],['apb','AXI4-Lite / APB4']]],['Verification & CDC',[['vip','AXI4 UVM VIP'],['async','Asynchronous FIFO'],['sync','Synchronous FIFO']]],['Test & reliability',[['dft','Scan / ATPG'],['ecc','SECDED ECC'],['bist','SRAM BIST / BISR']]],['Accelerators',[['int8','INT8 neural network'],['aes','AES-128']]]]
+
+
+def project_index():
+    return '\n\n'.join('**'+label+'** · '+' · '.join(f'[{title}]({repo(key)})' for key,title in items) for label,items in portfolio_groups)
+
+
 def profile():
     put('README.md', f"""
 <p>{picture('banners/profile','Nitishkumar Patil · '+tagline+' · '+degree+' · '+place,100,'banners/mobile')}</p>
 
-I study ECE at MVJ College of Engineering. I build RISC-V systems and test design decisions with simulation, formal proofs and physical design reports.
+I’m a final-year ECE student at MVJ College of Engineering, Bengaluru. My focus is digital hardware: processor architecture, RTL design and verification. I use simulation, formal checks and implementation reports to compare design choices.
 
-**Open to RTL design and verification internships and 2027 graduate roles.**
+**Open to 2027 graduate roles and internships in RTL design, verification and SoC engineering.**
 
-[LinkedIn](https://linkedin.com/in/nitish-patil0314) · [Project directory](docs/projects.md) · [Test commands](verification.md)
+[LinkedIn](https://linkedin.com/in/nitish-patil0314) · [All {len({p['repo'] for p in projects.values() if p['domain'] != 'Other software'})} VLSI / EDA repositories](docs/projects.md) · [Reproduction guide](verification.md)
+
+## Selected work
 
 <p>{picture('banners/results',' · '.join(v[1]+' '+v[2] for v in features.values()))}</p>
 
@@ -399,6 +408,12 @@ I study ECE at MVJ College of Engineering. I build RISC-V systems and test desig
 <p>{picture('banners/practice',' · '.join(' / '.join(section) for section in skills))}</p>
 
 [Browse all projects and results](docs/projects.md) · {linked('vip','AXI4 test plan')} · {linked('async','FIFO proofs')} · {linked('ecc','ECC fault tests')}
+
+## Explore the project library
+
+{project_index()}
+
+The digital designs are evaluated in simulation, formal checks or implementation flows as documented; estimates are not silicon measurements. The separate Artix-7 calculator brief describes physical board work.
 
 ### On the bench
 

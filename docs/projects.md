@@ -48,6 +48,14 @@ RTL · The original 17 programs took 6,898 hybrid cycles versus 7,238 bimodal. A
 
 [docs/results.md](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/blob/342b9d670990d3897bff5a8f454b01d6e1f88c14/docs/results.md) · [docs/architecture.svg](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/blob/342b9d670990d3897bff5a8f454b01d6e1f88c14/docs/architecture.svg)
 
+### [RISC-V debug module and JTAG DTM](https://github.com/Nitishkumar-eng/RISC-V-Debug-Module-JTAG-DTM)
+
+Single-hart debug subset with pin-level JTAG transport, halt/resume, register and memory access, and retirement-based stepping.
+
+RTL · 3,538 JTAG scans and 1,761 accepted DMI requests per run across three TCK periods. No OpenOCD, hardware probe or full debug specification compliance is claimed.
+
+[reports/results.txt](https://github.com/Nitishkumar-eng/RISC-V-Debug-Module-JTAG-DTM/blob/ea56348eda64a24bca925ac8bfd5b5ab59a23dec/reports/results.txt) · [reports/step.svg](https://github.com/Nitishkumar-eng/RISC-V-Debug-Module-JTAG-DTM/blob/ea56348eda64a24bca925ac8bfd5b5ab59a23dec/reports/step.svg)
+
 ### [Virtual-channel router](https://github.com/Nitishkumar-eng/Network-on-Chip-Virtual-Channel-Router)
 
 Credit flow control and XY or west-first routing on 2 × 2 and 4 × 4 meshes.
@@ -115,6 +123,14 @@ Background scrubbing and fault injection exercise correction and preservation of
 RTL · Across four payloads, 156 single-bit repairs and 2,964 detected double-bit cases. The separate formal proof covers the combinational codec.
 
 [reports/verification.txt](https://github.com/Nitishkumar-eng/SECDED-ECC-Memory-Controller/blob/a78497d659a0b0335e69eb2c63d4ad1c3fb83387/reports/verification.txt) · [reports/scrub.svg](https://github.com/Nitishkumar-eng/SECDED-ECC-Memory-Controller/blob/a78497d659a0b0335e69eb2c63d4ad1c3fb83387/reports/scrub.svg)
+
+### [SRAM BIST and BISR](https://github.com/Nitishkumar-eng/SRAM-BIST-BISR-Controller)
+
+March C− testing, spare-row allocation and a logical retest through the host address translator.
+
+RTL · 576 single faults detected, 512 primary-cell fault cases repaired and 120 two-row combinations repaired in the modeled 16 × 8 array. Repair is volatile; testing destroys memory contents.
+
+[reports/verification.txt](https://github.com/Nitishkumar-eng/SRAM-BIST-BISR-Controller/blob/2553f6cc5fd42342fbf0b948b334c4f28c39ca82/reports/verification.txt) · [reports/repair.svg](https://github.com/Nitishkumar-eng/SRAM-BIST-BISR-Controller/blob/2553f6cc5fd42342fbf0b948b334c4f28c39ca82/reports/repair.svg)
 
 ### [Scan insertion and ATPG](https://github.com/Nitishkumar-eng/DFT-Scan-ATPG-Fault-Simulator)
 
