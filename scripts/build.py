@@ -374,11 +374,11 @@ def profile():
     put('README.md', f"""
 <p>{picture('banners/profile','Nitishkumar Patil · '+tagline+' · '+degree+' · '+place,100,'banners/mobile')}</p>
 
-I study ECE at MVJ College of Engineering. I build RISC-V systems and test design decisions with simulation, formal proofs and physical design reports.
+I’m an ECE student at MVJ College of Engineering. I design RISC-V systems in SystemVerilog and use differential testing, formal proofs and physical design reports to evaluate trade-offs.
 
-**Open to RTL design and verification internships and 2027 graduate roles.**
+**Seeking RTL design and verification internships and 2027 graduate roles.**
 
-[LinkedIn](https://linkedin.com/in/nitish-patil0314) · [Project directory](docs/projects.md) · [Test commands](verification.md)
+[LinkedIn](https://linkedin.com/in/nitish-patil0314) · [Projects](docs/projects.md) · [Reproduction guide](verification.md)
 
 <p>{picture('banners/results',' · '.join(v[1]+' '+v[2] for v in features.values()))}</p>
 
@@ -386,13 +386,13 @@ I study ECE at MVJ College of Engineering. I build RISC-V systems and test desig
 
 **Evidence**  ·  {linked('quad','Worker scaling')}  ·  {linked('edge','Iris scores')}  ·  {linked('cache','Cache sweep')}  ·  {linked('lens','Source manifest')}
 
-## Two design decisions
+## Design trade-offs
 
 {gallery(True)}
 
-**Pravaha** overlaps reads and writes across two banks. The two-bank design finished sooner on every seed. [See the AXI transfers]({evidence('dma','trace')}).
+**DMA throughput.** Overlapping reads and writes in Pravaha cut total cycles from {m['dma'][0]:,} to {m['dma'][1]:,} across four backpressure seeds. Both designs moved 816 bytes. [See the AXI transfers]({evidence('dma','trace')}).
 
-**INT8** operand isolation raised estimated power on this sparse trace. For this workload, I’d keep the baseline. Both tiles used Nangate45 at 10 ns with post-route gate activity. [See the SiliconLens comparison budget]({evidence('lens','trace')}).
+**INT8 power.** I’d keep the baseline for this sparse workload. Operand isolation raised estimated power by {100*(m['int8'][1]/m['int8'][0]-1):.2f}% with both tiles routed in Nangate45 at 10 ns. [See the SiliconLens comparison budget]({evidence('lens','trace')}).
 
 ## Engineering practice
 
@@ -400,7 +400,11 @@ I study ECE at MVJ College of Engineering. I build RISC-V systems and test desig
 
 [Browse all projects and results](docs/projects.md) · {linked('vip','AXI4 test plan')} · {linked('async','FIFO proofs')} · {linked('ecc','ECC fault tests')}
 
-### On the bench
+### Debug and memory test
+
+{linked('debug','Single-stepping a stalled RISC-V store','trace')} · {linked('sram','Repairing SRAM with a faulty spare','trace')} · {linked('dft','Scan fault coverage')}
+
+### FPGA and embedded projects
 
 {hardware}
 """)
@@ -420,20 +424,20 @@ def directory():
         if not p.get('report'):
             continue
         note = p['scope']
-        if key in features:
-            note += ' '+' '.join(features[key][1:3])+'.'
-        if key=='cache':
-            note += f' The matrix contains {configs} configurations.'
-        if key=='quad':
-            note += f' {one:,} → {four:,} cycles.'
-        if key=='lens':
-            note += f" Power budget = {m['budget']}%."
+        highlights = {
+            'quad': f'{one:,} → {four:,} cycles ({one/four:.2f}×)',
+            'edge': f'{count}/{total} bit-exact score vectors',
+            'cache': f'{requests:,} requests across {configs} configurations',
+            'lens': f"{m['sources']} repositories · {m['budget']}% power budget"
+        }
+        if key in highlights:
+            note = f"**{highlights[key]}** · {note}"
         if key in chart_text:
             note += ' '+chart_text[key]
         lines.append(note)
-        refs = [linked(key,p['report'])]
+        refs = [linked(key,'Results' if key!='lens' else 'Source manifest')]
         if p.get('trace'):
-            refs.append(linked(key,p['trace'],'trace'))
+            refs.append(linked(key, 'Comparison settings' if key=='lens' else p['trace'].split('/')[-1],'trace'))
         lines.append(' · '.join(refs))
     lines.extend(['## Hardware and embedded systems',hardware.replace('](projects/','](../projects/'),
                   'The calculator brief documents board bring-up. The other briefs describe embedded prototypes. No FPGA throughput or measured silicon power is claimed for the simulated SoCs.',

@@ -56,6 +56,17 @@
       "trace": "docs/architecture.svg"
     },
     {
+      "id": "debug",
+      "repo": "RISC-V-Debug-Module-JTAG-DTM",
+      "revision": "ea56348eda64a24bca925ac8bfd5b5ab59a23dec",
+      "title": "RISC-V debug module with JTAG",
+      "domain": "Processors and interconnect",
+      "description": "A single-hart RV32I debug module supports halt, resume, register access and single-step through a JTAG transport. It implements an educational subset.",
+      "report": "reports/results.txt",
+      "scope": "At each of three TCK periods, 3,538 scans produce 1,761 accepted DMI requests. A stalled store commits exactly once.",
+      "trace": "reports/step.svg"
+    },
+    {
       "id": "noc",
       "repo": "Network-on-Chip-Virtual-Channel-Router",
       "revision": "b609741c1d202e2b4cfcf9f0ff40fa76a552aabf",
@@ -152,6 +163,17 @@
       "report": "reports/faults.csv",
       "scope": "Fault simulation · 245 of 248 modeled faults detected. The denominator includes three untestable faults.",
       "trace": "reports/scan.svg"
+    },
+    {
+      "id": "sram",
+      "repo": "SRAM-BIST-BISR-Controller",
+      "revision": "2553f6cc5fd42342fbf0b948b334c4f28c39ca82",
+      "title": "SRAM self-test and repair",
+      "domain": "Verification and reliability",
+      "description": "The controller tests primary and spare rows before it redirects accesses. The test destroys stored data.",
+      "report": "reports/verification.txt",
+      "scope": "The 16 × 8 RTL sweep repairs 512 primary single-fault cases and excludes 64 faulty spares across four fault classes.",
+      "trace": "reports/repair.svg"
     },
     {
       "id": "async",

@@ -1,6 +1,6 @@
 # Reproducing the hardware tests
 
-The seven project suites were rerun from clean build directories. The original CPU suite and the extended application suite are listed separately. Use the commands below from the corresponding repository root after installing its dependencies.
+The following seven project suites were previously rerun from clean build directories. The original CPU suite and the extended application suite are listed separately. Use the commands below from the corresponding repository root after installing its dependencies.
 
 | Project | Command | Checked result |
 |---|---|---|
@@ -35,6 +35,8 @@ These entries point to archived results. The commands run from each repository r
 | [SECDED memory controller](https://github.com/Nitishkumar-eng/SECDED-ECC-Memory-Controller) | `make lint test` then `make formal` | [156 single-bit repairs and 2,964 detected double-bit cases](https://github.com/Nitishkumar-eng/SECDED-ECC-Memory-Controller/blob/a78497d659a0b0335e69eb2c63d4ad1c3fb83387/reports/verification.txt). The formal miter covers combinational logic. |
 | [AES-128 accelerator](https://github.com/Nitishkumar-eng/AES-128-Hardware-Accelerator) | `make test` then `make gate` | [The iterative and pipelined cores show 10 and 1 cycles between block transfers under continuous traffic](https://github.com/Nitishkumar-eng/AES-128-Hardware-Accelerator/blob/7d132006fc09bd0522e16e711a0186876de3ceb7/reports/verification.txt). |
 | [SiliconLens](https://github.com/Nitishkumar-eng/SiliconLens-EDA-Analysis-Toolkit) | `python3 -m unittest discover -s tests -v` then `python3 -m siliconlens report examples/portfolio.json` | [The source manifest spans 11 repositories](https://github.com/Nitishkumar-eng/SiliconLens-EDA-Analysis-Toolkit/blob/ee392bb78432c0ffc59efa2eb8ec995116166887/examples/sources.json). The routed INT8 power increase exceeds the 2% budget. The optional `--gate` deliberately returns failure. |
+| [RISC-V debug module with JTAG](https://github.com/Nitishkumar-eng/RISC-V-Debug-Module-JTAG-DTM) | `make check` | At each of three TCK periods, 3,538 scans produce 1,761 accepted DMI requests. A stalled store commits exactly once. [Test log](https://github.com/Nitishkumar-eng/RISC-V-Debug-Module-JTAG-DTM/blob/ea56348eda64a24bca925ac8bfd5b5ab59a23dec/reports/results.txt) · [Waveform](https://github.com/Nitishkumar-eng/RISC-V-Debug-Module-JTAG-DTM/blob/ea56348eda64a24bca925ac8bfd5b5ab59a23dec/reports/step.svg) |
+| [SRAM self-test and repair](https://github.com/Nitishkumar-eng/SRAM-BIST-BISR-Controller) | `make check` | The 16 × 8 RTL sweep repairs 512 primary single-fault cases and excludes 64 faulty spares across four fault classes. [Test log](https://github.com/Nitishkumar-eng/SRAM-BIST-BISR-Controller/blob/2553f6cc5fd42342fbf0b948b334c4f28c39ca82/reports/verification.txt) · [Waveform](https://github.com/Nitishkumar-eng/SRAM-BIST-BISR-Controller/blob/2553f6cc5fd42342fbf0b948b334c4f28c39ca82/reports/repair.svg) |
 
 ## Check the portfolio
 
