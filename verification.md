@@ -1,6 +1,6 @@
 # Reproducing the hardware tests
 
-The seven project suites were rerun from clean build directories. The original CPU suite and the extended application suite are listed separately. Use the commands below from the corresponding repository root after installing its dependencies.
+The following seven project suites were previously rerun from clean build directories. The original CPU suite and the extended application suite are listed separately. Use the commands below from the corresponding repository root after installing its dependencies.
 
 | Project | Command | Checked result |
 |---|---|---|
@@ -22,6 +22,17 @@ openroad/orfs@sha256:f9aecc32b6c4557b4744998ac249704057c9962327a0437b569736573cb
 
 The standalone synthesis figures, routed standard-cell estimates and FPGA logic cell estimates use different technologies and constraints. Do not compare their area numbers directly. All SoC inference results are simulated. The separate Artix-7 calculator was tested on a physical board.
 
+## Arbitration, interrupts, interconnect and address translation
+
+Run each command from the linked repository root. For the crossbar, controller and MMU, use Debian 13 with Make, Python 3, Icarus Verilog 12 and Yosys 0.52-2. For the arbiter, install Verilator 5.48.0 in a Python virtual environment and use a C++ compiler and the matching Yosys ABC package. Each results link points to the tested revision.
+
+| Project | Command | Checked result |
+| --- | --- | --- |
+| [Round-robin arbiter](https://github.com/Nitishkumar-eng/Round-Robin-Arbiter-SVA) | `make check-archive` | Across 30 runs, 300,590 cycles produced 135,484 accepted transfers. The checker detected all three injected faults. [Results](https://github.com/Nitishkumar-eng/Round-Robin-Arbiter-SVA/blob/51a2fa4eafa64793c8b2ed8bc16e43924f15454a/reports/results.txt) |
+| [Configurable interrupt controller](https://github.com/Nitishkumar-eng/Configurable-Interrupt-Controller) | `make check` | Six configurations covered 57,304 cycles. Safety induction passed for 1, 3 and 8 sources. [Results](https://github.com/Nitishkumar-eng/Configurable-Interrupt-Controller/blob/d397b1d0313f7906c56bbf654ce8ac6eb2f43df8/reports/results.txt) |
+| [AXI4 crossbar interconnect](https://github.com/Nitishkumar-eng/AXI4-Crossbar-Interconnect) | `make check` | Three seeds completed 768 bursts and 9,245 data beats. Both targets accepted writes together in 372 cycles. Safety checks span ten steps. [Results](https://github.com/Nitishkumar-eng/AXI4-Crossbar-Interconnect/blob/4585c9fc9ac3d3776ea51e48168b5112d9666220/reports/results.txt) |
+| [RISC-V Sv32 MMU](https://github.com/Nitishkumar-eng/RISC-V-Sv32-MMU) | `make check` | Five TLB sizes covered 29,772 requests. On a separate eight-page loop within the regression, eight entries yielded 248 hits in 256 loads. [Results](https://github.com/Nitishkumar-eng/RISC-V-Sv32-MMU/blob/0bd7fbf1b13570bff4f748895e2ace9e95d207f1/reports/results.txt) |
+
 ## Additional verification suites
 
 These entries point to archived results. The commands run from each repository root after installing the dependencies in the linked project. Use the revision in the evidence URL for a like-for-like reproduction. The profile update checked reports without rerunning these suites.
@@ -35,8 +46,8 @@ These entries point to archived results. The commands run from each repository r
 | [SECDED memory controller](https://github.com/Nitishkumar-eng/SECDED-ECC-Memory-Controller) | `make lint test` then `make formal` | [156 single-bit repairs and 2,964 detected double-bit cases](https://github.com/Nitishkumar-eng/SECDED-ECC-Memory-Controller/blob/a78497d659a0b0335e69eb2c63d4ad1c3fb83387/reports/verification.txt). The formal miter covers combinational logic. |
 | [AES-128 accelerator](https://github.com/Nitishkumar-eng/AES-128-Hardware-Accelerator) | `make test` then `make gate` | [The iterative and pipelined cores show 10 and 1 cycles between block transfers under continuous traffic](https://github.com/Nitishkumar-eng/AES-128-Hardware-Accelerator/blob/7d132006fc09bd0522e16e711a0186876de3ceb7/reports/verification.txt). |
 | [SiliconLens](https://github.com/Nitishkumar-eng/SiliconLens-EDA-Analysis-Toolkit) | `python3 -m unittest discover -s tests -v` then `python3 -m siliconlens report examples/portfolio.json` | [The source manifest spans 11 repositories](https://github.com/Nitishkumar-eng/SiliconLens-EDA-Analysis-Toolkit/blob/ee392bb78432c0ffc59efa2eb8ec995116166887/examples/sources.json). The routed INT8 power increase exceeds the 2% budget. The optional `--gate` deliberately returns failure. |
-| [SRAM BIST and BISR](https://github.com/Nitishkumar-eng/SRAM-BIST-BISR-Controller) | `make lint` then `make check` | [576 single faults detected and 512 primary-cell fault cases repaired](https://github.com/Nitishkumar-eng/SRAM-BIST-BISR-Controller/blob/2553f6cc5fd42342fbf0b948b334c4f28c39ca82/reports/verification.txt); 120 two-row combinations repaired. Destructive test. |
-| [RISC-V debug module](https://github.com/Nitishkumar-eng/RISC-V-Debug-Module-JTAG-DTM) | `make lint` then `make check` | [3,538 JTAG scans and 1,761 accepted DMI requests per run](https://github.com/Nitishkumar-eng/RISC-V-Debug-Module-JTAG-DTM/blob/ea56348eda64a24bca925ac8bfd5b5ab59a23dec/reports/results.txt), three TCK periods, four single steps per run. Educational subset. |
+| [RISC-V debug module with JTAG](https://github.com/Nitishkumar-eng/RISC-V-Debug-Module-JTAG-DTM) | `make check` | At each of three TCK periods, 3,538 scans produce 1,761 accepted DMI requests. A stalled store commits exactly once. [Test log](https://github.com/Nitishkumar-eng/RISC-V-Debug-Module-JTAG-DTM/blob/ea56348eda64a24bca925ac8bfd5b5ab59a23dec/reports/results.txt) · [Waveform](https://github.com/Nitishkumar-eng/RISC-V-Debug-Module-JTAG-DTM/blob/ea56348eda64a24bca925ac8bfd5b5ab59a23dec/reports/step.svg) |
+| [SRAM self-test and repair](https://github.com/Nitishkumar-eng/SRAM-BIST-BISR-Controller) | `make check` | The 16 × 8 RTL sweep repairs 512 primary single-fault cases and excludes 64 faulty spares across four fault classes. [Test log](https://github.com/Nitishkumar-eng/SRAM-BIST-BISR-Controller/blob/2553f6cc5fd42342fbf0b948b334c4f28c39ca82/reports/verification.txt) · [Waveform](https://github.com/Nitishkumar-eng/SRAM-BIST-BISR-Controller/blob/2553f6cc5fd42342fbf0b948b334c4f28c39ca82/reports/repair.svg) |
 
 ## Check the portfolio
 

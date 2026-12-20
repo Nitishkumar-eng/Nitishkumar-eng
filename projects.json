@@ -59,11 +59,11 @@
       "id": "debug",
       "repo": "RISC-V-Debug-Module-JTAG-DTM",
       "revision": "ea56348eda64a24bca925ac8bfd5b5ab59a23dec",
-      "title": "RISC-V debug module and JTAG DTM",
+      "title": "RISC-V debug module with JTAG",
       "domain": "Processors and interconnect",
-      "description": "Single-hart debug subset with pin-level JTAG transport, halt/resume, register and memory access, and retirement-based stepping.",
+      "description": "A single-hart RV32I debug module supports halt, resume, register access and single-step through a JTAG transport. It implements an educational subset.",
       "report": "reports/results.txt",
-      "scope": "RTL · 3,538 JTAG scans and 1,761 accepted DMI requests per run across three TCK periods. No OpenOCD, hardware probe or full debug specification compliance is claimed.",
+      "scope": "At each of three TCK periods, 3,538 scans produce 1,761 accepted DMI requests. A stalled store commits exactly once.",
       "trace": "reports/step.svg"
     },
     {
@@ -98,6 +98,50 @@
       "report": "docs/architecture.svg",
       "scope": "The waveform covers a write with data arriving before its address.",
       "trace": "docs/write.svg"
+    },
+    {
+      "id": "arb",
+      "repo": "Round-Robin-Arbiter-SVA",
+      "revision": "51a2fa4eafa64793c8b2ed8bc16e43924f15454a",
+      "title": "Round-robin arbiter",
+      "domain": "Processors and interconnect",
+      "description": "A stalled grant stays with its requester. The priority mask rotates after an accepted transfer.",
+      "report": "reports/results.txt",
+      "scope": "Across 30 runs, 300,590 cycles produced 135,484 accepted transfers. The checker detected all three injected faults.",
+      "trace": "reports/wave.svg"
+    },
+    {
+      "id": "irq",
+      "repo": "Configurable-Interrupt-Controller",
+      "revision": "d397b1d0313f7906c56bbf654ce8ac6eb2f43df8",
+      "title": "Configurable interrupt controller",
+      "domain": "Processors and interconnect",
+      "description": "A single APB4 target tracks pending and active interrupts. An edge arriving during service queues another notification.",
+      "report": "reports/results.txt",
+      "scope": "Six configurations covered 57,304 cycles. Safety induction passed for 1, 3 and 8 sources.",
+      "trace": "reports/wave.svg"
+    },
+    {
+      "id": "xbar",
+      "repo": "AXI4-Crossbar-Interconnect",
+      "revision": "4585c9fc9ac3d3776ea51e48168b5112d9666220",
+      "title": "AXI4 crossbar interconnect",
+      "domain": "Processors and interconnect",
+      "description": "Two initiators share two targets. Independent read and write arbiters retain ownership through the final response.",
+      "report": "reports/results.txt",
+      "scope": "Three seeds completed 768 bursts and 9,245 data beats. Both targets accepted writes together in 372 cycles. Safety checks span ten steps.",
+      "trace": "reports/wave.svg"
+    },
+    {
+      "id": "mmu",
+      "repo": "RISC-V-Sv32-MMU",
+      "revision": "0bd7fbf1b13570bff4f748895e2ace9e95d207f1",
+      "title": "RISC-V Sv32 MMU",
+      "domain": "Processors and interconnect",
+      "description": "A two-level page-table walker fills a fully associative TLB and checks access permissions on hits.",
+      "report": "reports/results.txt",
+      "scope": "Five TLB sizes covered 29,772 requests. On a separate eight-page loop within the regression, eight entries yielded 248 hits in 256 loads.",
+      "trace": "reports/wave.svg"
     },
     {
       "id": "int8",
@@ -154,17 +198,6 @@
       "trace": "reports/scrub.svg"
     },
     {
-      "id": "bist",
-      "repo": "SRAM-BIST-BISR-Controller",
-      "revision": "2553f6cc5fd42342fbf0b948b334c4f28c39ca82",
-      "title": "SRAM BIST and BISR",
-      "domain": "Verification and reliability",
-      "description": "March C− testing, spare-row allocation and a logical retest through the host address translator.",
-      "report": "reports/verification.txt",
-      "scope": "RTL · 576 single faults detected, 512 primary-cell fault cases repaired and 120 two-row combinations repaired in the modeled 16 × 8 array. Repair is volatile; testing destroys memory contents.",
-      "trace": "reports/repair.svg"
-    },
-    {
       "id": "dft",
       "repo": "DFT-Scan-ATPG-Fault-Simulator",
       "revision": "bb932826f0dd032bfbc7e1265670e55f083b133a",
@@ -174,6 +207,17 @@
       "report": "reports/faults.csv",
       "scope": "Fault simulation · 245 of 248 modeled faults detected. The denominator includes three untestable faults.",
       "trace": "reports/scan.svg"
+    },
+    {
+      "id": "sram",
+      "repo": "SRAM-BIST-BISR-Controller",
+      "revision": "2553f6cc5fd42342fbf0b948b334c4f28c39ca82",
+      "title": "SRAM self-test and repair",
+      "domain": "Verification and reliability",
+      "description": "The controller tests primary and spare rows before it redirects accesses. The test destroys stored data.",
+      "report": "reports/verification.txt",
+      "scope": "The 16 × 8 RTL sweep repairs 512 primary single-fault cases and excludes 64 faulty spares across four fault classes.",
+      "trace": "reports/repair.svg"
     },
     {
       "id": "async",
