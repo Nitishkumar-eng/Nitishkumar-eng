@@ -1,10 +1,12 @@
 <p><picture><source media="(max-width: 743px), (min-width: 768px) and (max-width: 1079px)" srcset="assets/banners/mobile-studies.svg"><img width="100%" src="assets/banners/profile-studies.svg" alt="Nitishkumar Patil · RTL Design · Design Verification · SoC Architecture · Final-year B.E. Electronics and Communication Engineering · Class of 2027   ·   Bengaluru, India"></picture></p>
 
-I’m an ECE student at MVJ College of Engineering. I design RISC-V systems in SystemVerilog and use differential testing, formal proofs and physical design reports to evaluate trade-offs.
+I’m a final-year ECE student at MVJ College of Engineering, Bengaluru. I design RISC-V systems in SystemVerilog and use differential testing, formal proofs and physical design reports to evaluate trade-offs.
 
 **Seeking RTL design and verification internships and 2027 graduate roles.**
 
-[LinkedIn](https://linkedin.com/in/nitish-patil0314) · [Projects](docs/projects.md) · [Reproduction guide](verification.md)
+[LinkedIn](https://linkedin.com/in/nitish-patil0314) · [All 20 VLSI and EDA repositories](docs/projects.md) · [Reproduction guide](verification.md)
+
+## Selected work
 
 <p><picture><source media="(max-width: 743px), (min-width: 768px) and (max-width: 1079px)" srcset="assets/banners/results-small.svg"><img width="100%" src="assets/banners/results.svg" alt="3.98× RTL speedup · 4 vs 1 worker · 30/30 bit-exact score vectors · 85,616 requests checked · 11 hardware repositories"></picture></p>
 
@@ -16,7 +18,7 @@ I’m an ECE student at MVJ College of Engineering. I design RISC-V systems in S
 
 ## Design trade-offs
 
-<p align="center"><a href="https://github.com/Nitishkumar-eng/AXI4-Based-Multi-Channel-DMA-Controller/blob/19ef0895f4d57add75a7095933388342bd84b6b3/docs/results.md"><img width="350" src="assets/charts/dma.svg" alt="Pravaha RTL cycles, single vs dual bank, four seeds and 816 bytes total. 1205 vs 839."></a> <a href="https://github.com/Nitishkumar-eng/Energy-Efficient-INT8-Neural-Network-Accelerator/blob/e242c47086567d179271debc8c454e4b359d74f4/ppa/routed.md"><img width="350" src="assets/charts/int8.svg" alt="INT8 post-route estimated mW, baseline vs isolated, 256 sparse packets. 0.8029834 vs 0.8311893."></a></p>
+<p align="center"><a href="https://github.com/Nitishkumar-eng/AXI4-Based-Multi-Channel-DMA-Controller/blob/19ef0895f4d57add75a7095933388342bd84b6b3/docs/results.md"><img width="48%" src="assets/charts/dma.svg" alt="Pravaha RTL cycles, single vs dual bank, four seeds and 816 bytes total. 1205 vs 839."></a> <a href="https://github.com/Nitishkumar-eng/Energy-Efficient-INT8-Neural-Network-Accelerator/blob/e242c47086567d179271debc8c454e4b359d74f4/ppa/routed.md"><img width="48%" src="assets/charts/int8.svg" alt="INT8 post-route estimated mW, baseline vs isolated, 256 sparse packets. 0.8029834 vs 0.8311893."></a></p>
 
 **DMA throughput.** Overlapping reads and writes in Pravaha cut total cycles from 1,205 to 839 across four backpressure seeds. Both designs moved 816 bytes. [See the AXI transfers](https://github.com/Nitishkumar-eng/AXI4-Based-Multi-Channel-DMA-Controller/blob/19ef0895f4d57add75a7095933388342bd84b6b3/docs/waveforms/boundary-split.svg).
 
@@ -27,6 +29,20 @@ I’m an ECE student at MVJ College of Engineering. I design RISC-V systems in S
 <p><picture><source media="(max-width: 743px), (min-width: 768px) and (max-width: 1079px)" srcset="assets/banners/practice-small.svg"><img width="100%" src="assets/banners/practice.svg" alt="Architecture / SystemVerilog · RV32I pipelines / Prediction · Cache replacement · Integration / AXI4 bursts · APB4 peripherals / DMA · Clock-domain crossings · Verification / UVM · Differential tests · Formal / Scan ATPG · ECC fault injection · Implementation / Yosys · OpenSTA · OpenROAD / Python · Tcl automation"></picture></p>
 
 [Browse all projects and results](docs/projects.md) · [AXI4 test plan](https://github.com/Nitishkumar-eng/AXI4-UVM-Verification-IP/blob/f15390ca22825bf9f6d37fcc2d07737bf682443c/docs/verification-plan.md) · [FIFO proofs](https://github.com/Nitishkumar-eng/Asynchronous-FIFO/blob/712e6be99148b9daf47fbed5eec8f73aa77b5b2d/formal/results.txt) · [ECC fault tests](https://github.com/Nitishkumar-eng/SECDED-ECC-Memory-Controller/blob/a78497d659a0b0335e69eb2c63d4ad1c3fb83387/reports/verification.txt)
+
+## Explore by topic
+
+**Processor and memory** · [RV32I branch prediction](https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction) · [Sv32 MMU](https://github.com/Nitishkumar-eng/RISC-V-Sv32-MMU) · [JTAG debug](https://github.com/Nitishkumar-eng/RISC-V-Debug-Module-JTAG-DTM)
+
+**Interconnect** · [NoC router](https://github.com/Nitishkumar-eng/Network-on-Chip-Virtual-Channel-Router) · [AXI4 crossbar](https://github.com/Nitishkumar-eng/AXI4-Crossbar-Interconnect) · [Pravaha DMA](https://github.com/Nitishkumar-eng/AXI4-Based-Multi-Channel-DMA-Controller) · [Round-robin arbiter](https://github.com/Nitishkumar-eng/Round-Robin-Arbiter-SVA)
+
+**Peripherals** · [AXI4-Lite to APB4](https://github.com/Nitishkumar-eng/AXI4-Lite-to-APB4-SoC-Subsystem) · [Interrupt controller](https://github.com/Nitishkumar-eng/Configurable-Interrupt-Controller)
+
+**Verification and FIFOs** · [AXI4 UVM VIP](https://github.com/Nitishkumar-eng/AXI4-UVM-Verification-IP) · [Asynchronous FIFO](https://github.com/Nitishkumar-eng/Asynchronous-FIFO) · [Synchronous FIFO](https://github.com/Nitishkumar-eng/Synchronous-FIFO)
+
+**Test and reliability** · [Scan and ATPG](https://github.com/Nitishkumar-eng/DFT-Scan-ATPG-Fault-Simulator) · [SECDED ECC](https://github.com/Nitishkumar-eng/SECDED-ECC-Memory-Controller) · [SRAM BIST and BISR](https://github.com/Nitishkumar-eng/SRAM-BIST-BISR-Controller)
+
+**Accelerators** · [INT8 inference](https://github.com/Nitishkumar-eng/Energy-Efficient-INT8-Neural-Network-Accelerator) · [AES-128](https://github.com/Nitishkumar-eng/AES-128-Hardware-Accelerator)
 
 ### Debug and memory test
 

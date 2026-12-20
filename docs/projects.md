@@ -80,6 +80,38 @@ The waveform covers a write with data arriving before its address.
 
 [Results](https://github.com/Nitishkumar-eng/AXI4-Lite-to-APB4-SoC-Subsystem/blob/a31537f9e338f065ca4f96496ae81b82c3be4e27/docs/architecture.svg) · [write.svg](https://github.com/Nitishkumar-eng/AXI4-Lite-to-APB4-SoC-Subsystem/blob/a31537f9e338f065ca4f96496ae81b82c3be4e27/docs/write.svg)
 
+### [Round-robin arbiter](https://github.com/Nitishkumar-eng/Round-Robin-Arbiter-SVA)
+
+A stalled grant stays with its requester. The priority mask rotates after an accepted transfer.
+
+Across 30 runs, 300,590 cycles produced 135,484 accepted transfers. The checker detected all three injected faults.
+
+[Results](https://github.com/Nitishkumar-eng/Round-Robin-Arbiter-SVA/blob/51a2fa4eafa64793c8b2ed8bc16e43924f15454a/reports/results.txt) · [wave.svg](https://github.com/Nitishkumar-eng/Round-Robin-Arbiter-SVA/blob/51a2fa4eafa64793c8b2ed8bc16e43924f15454a/reports/wave.svg)
+
+### [Configurable interrupt controller](https://github.com/Nitishkumar-eng/Configurable-Interrupt-Controller)
+
+A single APB4 target tracks pending and active interrupts. An edge arriving during service queues another notification.
+
+Six configurations covered 57,304 cycles. Safety induction passed for 1, 3 and 8 sources.
+
+[Results](https://github.com/Nitishkumar-eng/Configurable-Interrupt-Controller/blob/d397b1d0313f7906c56bbf654ce8ac6eb2f43df8/reports/results.txt) · [wave.svg](https://github.com/Nitishkumar-eng/Configurable-Interrupt-Controller/blob/d397b1d0313f7906c56bbf654ce8ac6eb2f43df8/reports/wave.svg)
+
+### [AXI4 crossbar interconnect](https://github.com/Nitishkumar-eng/AXI4-Crossbar-Interconnect)
+
+Two initiators share two targets. Independent read and write arbiters retain ownership through the final response.
+
+Three seeds completed 768 bursts and 9,245 data beats. Both targets accepted writes together in 372 cycles. Safety checks span ten steps.
+
+[Results](https://github.com/Nitishkumar-eng/AXI4-Crossbar-Interconnect/blob/4585c9fc9ac3d3776ea51e48168b5112d9666220/reports/results.txt) · [wave.svg](https://github.com/Nitishkumar-eng/AXI4-Crossbar-Interconnect/blob/4585c9fc9ac3d3776ea51e48168b5112d9666220/reports/wave.svg)
+
+### [RISC-V Sv32 MMU](https://github.com/Nitishkumar-eng/RISC-V-Sv32-MMU)
+
+A two-level page-table walker fills a fully associative TLB and checks access permissions on hits.
+
+Five TLB sizes covered 29,772 requests. On a separate eight-page loop within the regression, eight entries yielded 248 hits in 256 loads.
+
+[Results](https://github.com/Nitishkumar-eng/RISC-V-Sv32-MMU/blob/0bd7fbf1b13570bff4f748895e2ace9e95d207f1/reports/results.txt) · [wave.svg](https://github.com/Nitishkumar-eng/RISC-V-Sv32-MMU/blob/0bd7fbf1b13570bff4f748895e2ace9e95d207f1/reports/wave.svg)
+
 ## Datapaths and implementation
 
 ### [INT8 neural accelerator](https://github.com/Nitishkumar-eng/Energy-Efficient-INT8-Neural-Network-Accelerator)

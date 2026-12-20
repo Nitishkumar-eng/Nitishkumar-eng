@@ -22,6 +22,17 @@ openroad/orfs@sha256:f9aecc32b6c4557b4744998ac249704057c9962327a0437b569736573cb
 
 The standalone synthesis figures, routed standard-cell estimates and FPGA logic cell estimates use different technologies and constraints. Do not compare their area numbers directly. All SoC inference results are simulated. The separate Artix-7 calculator was tested on a physical board.
 
+## Arbitration, interrupts, interconnect and address translation
+
+Run each command from the linked repository root. For the crossbar, controller and MMU, use Debian 13 with Make, Python 3, Icarus Verilog 12 and Yosys 0.52-2. For the arbiter, install Verilator 5.48.0 in a Python virtual environment and use a C++ compiler and the matching Yosys ABC package. Each results link points to the tested revision.
+
+| Project | Command | Checked result |
+| --- | --- | --- |
+| [Round-robin arbiter](https://github.com/Nitishkumar-eng/Round-Robin-Arbiter-SVA) | `make check-archive` | Across 30 runs, 300,590 cycles produced 135,484 accepted transfers. The checker detected all three injected faults. [Results](https://github.com/Nitishkumar-eng/Round-Robin-Arbiter-SVA/blob/51a2fa4eafa64793c8b2ed8bc16e43924f15454a/reports/results.txt) |
+| [Configurable interrupt controller](https://github.com/Nitishkumar-eng/Configurable-Interrupt-Controller) | `make check` | Six configurations covered 57,304 cycles. Safety induction passed for 1, 3 and 8 sources. [Results](https://github.com/Nitishkumar-eng/Configurable-Interrupt-Controller/blob/d397b1d0313f7906c56bbf654ce8ac6eb2f43df8/reports/results.txt) |
+| [AXI4 crossbar interconnect](https://github.com/Nitishkumar-eng/AXI4-Crossbar-Interconnect) | `make check` | Three seeds completed 768 bursts and 9,245 data beats. Both targets accepted writes together in 372 cycles. Safety checks span ten steps. [Results](https://github.com/Nitishkumar-eng/AXI4-Crossbar-Interconnect/blob/4585c9fc9ac3d3776ea51e48168b5112d9666220/reports/results.txt) |
+| [RISC-V Sv32 MMU](https://github.com/Nitishkumar-eng/RISC-V-Sv32-MMU) | `make check` | Five TLB sizes covered 29,772 requests. On a separate eight-page loop within the regression, eight entries yielded 248 hits in 256 loads. [Results](https://github.com/Nitishkumar-eng/RISC-V-Sv32-MMU/blob/0bd7fbf1b13570bff4f748895e2ace9e95d207f1/reports/results.txt) |
+
 ## Additional verification suites
 
 These entries point to archived results. The commands run from each repository root after installing the dependencies in the linked project. Use the revision in the evidence URL for a like-for-like reproduction. The profile update checked reports without rerunning these suites.

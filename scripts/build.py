@@ -353,7 +353,7 @@ def picture(path,alt,width=100,small=None):
 def gallery(charts=False):
     if charts:
         return '<p align="center">'+' '.join(
-            f'<a href="{evidence(k)}"><img width="350" src="assets/charts/{k}.svg" alt="{chart_text[k]}"></a>'
+            f'<a href="{evidence(k)}"><img width="48%" src="assets/charts/{k}.svg" alt="{chart_text[k]}"></a>'
             for k in chart_text)+'</p>'
     cards=[]
     for k,pct in widths.items():
@@ -374,11 +374,13 @@ def profile():
     put('README.md', f"""
 <p>{picture('banners/profile','Nitishkumar Patil · '+tagline+' · '+degree+' · '+place,100,'banners/mobile')}</p>
 
-I’m an ECE student at MVJ College of Engineering. I design RISC-V systems in SystemVerilog and use differential testing, formal proofs and physical design reports to evaluate trade-offs.
+I’m a final-year ECE student at MVJ College of Engineering, Bengaluru. I design RISC-V systems in SystemVerilog and use differential testing, formal proofs and physical design reports to evaluate trade-offs.
 
 **Seeking RTL design and verification internships and 2027 graduate roles.**
 
-[LinkedIn](https://linkedin.com/in/nitish-patil0314) · [Projects](docs/projects.md) · [Reproduction guide](verification.md)
+[LinkedIn](https://linkedin.com/in/nitish-patil0314) · [All {len({p['repo'] for p in projects.values() if p['domain'] != 'Other software'})} VLSI and EDA repositories](docs/projects.md) · [Reproduction guide](verification.md)
+
+## Selected work
 
 <p>{picture('banners/results',' · '.join(v[1]+' '+v[2] for v in features.values()))}</p>
 
@@ -399,6 +401,20 @@ I’m an ECE student at MVJ College of Engineering. I design RISC-V systems in S
 <p>{picture('banners/practice',' · '.join(' / '.join(section) for section in skills))}</p>
 
 [Browse all projects and results](docs/projects.md) · {linked('vip','AXI4 test plan')} · {linked('async','FIFO proofs')} · {linked('ecc','ECC fault tests')}
+
+## Explore by topic
+
+**Processor and memory** · [RV32I branch prediction]({repo('cpu')}) · [Sv32 MMU]({repo('mmu')}) · [JTAG debug]({repo('debug')})
+
+**Interconnect** · [NoC router]({repo('noc')}) · [AXI4 crossbar]({repo('xbar')}) · [Pravaha DMA]({repo('dma')}) · [Round-robin arbiter]({repo('arb')})
+
+**Peripherals** · [AXI4-Lite to APB4]({repo('apb')}) · [Interrupt controller]({repo('irq')})
+
+**Verification and FIFOs** · [AXI4 UVM VIP]({repo('vip')}) · [Asynchronous FIFO]({repo('async')}) · [Synchronous FIFO]({repo('sync')})
+
+**Test and reliability** · [Scan and ATPG]({repo('dft')}) · [SECDED ECC]({repo('ecc')}) · [SRAM BIST and BISR]({repo('sram')})
+
+**Accelerators** · [INT8 inference]({repo('int8')}) · [AES-128]({repo('aes')})
 
 ### Debug and memory test
 
